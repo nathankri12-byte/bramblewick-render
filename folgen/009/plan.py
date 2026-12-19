@@ -14,6 +14,7 @@ TEMPO = 1.0
 PITCH = 1.0
 SPEEDUP = 1.38
 FPS_ANIM = 30
+MUSIK_AN = False   # Musik kommt beim Hochladen aus der App-Bibliothek ("Numbers")
 CAPTION = ("In this town, rule three is: never ask why. Nobody knows who wrote it. 📜\n"
            "Which rule would YOU ask about? 👇\n\n#inthistown #animation #story #mystery #rules")
 YT_TITEL = "In this town, rule three is: never ask WHY… so I asked 📜"

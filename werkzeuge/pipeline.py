@@ -380,6 +380,8 @@ def schnitt(ordner, plan, ausgabe="folge.mp4"):
            "[0:v]ass=_ton/untertitel.ass:fontsdir=" + os.path.join(os.path.dirname(WZ), "fonts") + "[vid]",
            "-map", "[vid]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
            "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", ausgabe]
+    if not getattr(plan, "MUSIK_AN", True):
+        cmd = [c.replace("[2:a]volume=0.55[m]", "[2:a]volume=0[m]") if isinstance(c, str) else c for c in cmd]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE, cwd=ordner)
     for f in range(int(round(ende * FPS))):
         T = f / FPS
