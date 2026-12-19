@@ -1,0 +1,7 @@
+__pycache__/
+werkzeuge/kokoro/*.onnx
+werkzeuge/kokoro/*.bin
+folgen/*/render3d/
+folgen/*/bilder/
+folgen/*/_ton/
+folgen/*/folge.mp4
