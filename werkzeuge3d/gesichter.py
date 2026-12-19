@@ -8,6 +8,14 @@ def face(path, mood="smile", glasses=True, eyes="#3A2416", blush=True, S=1024, m
     ey = S * 0.47
     for sx in (-1, 1):
         cx = S / 2 + sx * S * 0.17
+        if mood == "schock":
+            E(cx, ey - 6, 80, 104, fill="#FFFFFF")
+            E(cx, ey + 4, 24, 30, fill="#160C06")
+            E(cx - 8, ey - 6, 7, 8, fill="#FFFFFF")
+            d.arc([cx - 60, ey - 190, cx + 60, ey - 120], 200, 340, fill="#4A2C1A", width=16)
+            if glasses:
+                d.rounded_rectangle([cx - 110, ey - 115, cx + 110, ey + 105], radius=70, outline="#1A1A22", width=18)
+            continue
         if mood == "closed":
             d.arc([cx - 70, ey - 40, cx + 70, ey + 40], 200, 340, fill="#2A1A10", width=16)
         else:
@@ -40,6 +48,10 @@ def face(path, mood="smile", glasses=True, eyes="#3A2416", blush=True, S=1024, m
     elif mood == "grin":
         d.chord([S / 2 - 90, my - 50, S / 2 + 90, my + 70], 0, 180, fill="#5A1E1E")
         d.rectangle([S / 2 - 70, my + 8, S / 2 + 70, my + 26], fill="#FFFFFF")
+    elif mood == "schock":
+        E(S / 2, my + 30, 95, 125, fill="#4A1414")
+        E(S / 2, my + 95, 60, 40, fill="#E0606A")
+        d.rectangle([S / 2 - 70, my - 82, S / 2 + 70, my - 62], fill="#FFFFFF")
     elif mood in ("o", "worried"):
         E(S / 2, my + 10, 32, 40, fill="#5A1E1E")
     elif mood == "closed":
@@ -49,7 +61,9 @@ def face(path, mood="smile", glasses=True, eyes="#3A2416", blush=True, S=1024, m
     im.save(path)
 
 if __name__ == "__main__":
-    for m in ("smile", "grin", "o", "worried", "closed"):
+    for m in ("smile", "grin", "o", "worried", "closed", "schock"):
+        face(f"face_lily_{m}.png", m, glasses=False, eyes="#2A5A3A")
+        face(f"face_mailman_{m}.png", m, glasses=False, eyes="#2A2A3A", moustache="#3A2A1E", blush=False)
         face(f"face_eli_{m}.png", m, glasses=True)
         face(f"face_bo_{m}.png", m, glasses=False, eyes="#2A3A20")
         face(f"face_mayor_{m}.png", m, glasses=False, eyes="#2A2A3A", moustache="#8A8A90", blush=False)

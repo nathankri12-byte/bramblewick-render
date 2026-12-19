@@ -63,6 +63,8 @@ jobs:
   schnitt:
     needs: render
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -90,3 +92,15 @@ jobs:
           path: |
             folgen/${{ inputs.folge }}/folge.mp4
             folgen/${{ inputs.folge }}/_pruefung/sheet.jpg
+      - name: Video in Zweig "ergebnisse" ablegen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          cd /tmp
+          if git clone -q --depth 1 --branch ergebnisse "$URL" erg; then cd erg; else mkdir erg && cd erg && git init -q -b ergebnisse && git remote add origin "$URL"; fi
+          mkdir -p videos
+          cp "$GITHUB_WORKSPACE/folgen/${{ inputs.folge }}/folge.mp4" "videos/folge-${{ inputs.folge }}.mp4"
+          git -c user.name="Bramblewick Bot" -c user.email="bramblewickstories@gmail.com" add videos
+          git -c user.name="Bramblewick Bot" -c user.email="bramblewickstories@gmail.com" commit -qm "Video Folge ${{ inputs.folge }}"
+          git push -q origin ergebnisse

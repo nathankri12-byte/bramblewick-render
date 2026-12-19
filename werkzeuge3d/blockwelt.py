@@ -80,6 +80,10 @@ FIG = {
                  sock_l="#F0F0F0", sock_r="#F0F0F0", hair="#C8823A", style="bun", glasses=False),
     "bo": dict(skin="#D9A27A", top="#3BAE7A", top2="#2E8F63", pants="#4A4A5A", shoes="#E9E4DA",
                sock_l="#F3F1EC", sock_r="#F3F1EC", hair="#2B1D14", style="beanie", hat="#F2C230", glasses=False),
+    "lily": dict(skin="#F3CDB0", top="#F59AC0", top2="#E0709E", pants="#5A6FB8", shoes="#FFFFFF",
+                 sock_l="#FFFFFF", sock_r="#FFFFFF", hair="#E8B040", style="long", glasses=False),
+    "mailman": dict(skin="#E9B892", top="#3E6FC2", top2="#E8C23A", pants="#2C3E6A", shoes="#2A2420",
+                    sock_l="#2C3E6A", sock_r="#2C3E6A", hair="#3A2A1E", style="cap", hat="#2C4E9A", glasses=False),
 }
 
 def figur(who, pos, face="smile", yaw=0.0, arm_l=(0, 0, 0), arm_r=(0, 0, 0), leg_l=(0, 0, 0), leg_r=(0, 0, 0),
@@ -146,6 +150,16 @@ def figur(who, pos, face="smile", yaw=0.0, arm_l=(0, 0, 0), arm_r=(0, 0, 0), leg
         cyl((0, 0, 0.78), 0.33, 0.3, "#FFFFFF", verts=40, bevel=0.06).parent = head
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.38, location=(0, 0, 1.02)); o = bpy.context.object
         o.scale = (1, 1, 0.65); _fin(o, "#FFFFFF", 0).parent = head
+    elif sp["style"] == "long":
+        box((0, 0.04, 0.64), (0.76, 0.76, 0.16), hc, bevel=0.07).parent = head
+        box((0, 0.3, 0.12), (0.76, 0.18, 1.0), hc, bevel=0.07).parent = head
+        for sx in (-1, 1):
+            box((sx * 0.33, 0.02, 0.28), (0.13, 0.66, 0.7), hc, bevel=0.05).parent = head
+        box((-0.1, -0.29, 0.6), (0.5, 0.14, 0.14), hc, bevel=0.05).parent = head
+    elif sp["style"] == "cap":
+        cyl((0, 0, 0.62), 0.37, 0.24, sp["hat"], verts=48, bevel=0.08).parent = head
+        box((0, -0.42, 0.53), (0.6, 0.36, 0.05), sp["hat"], bevel=0.02).parent = head
+        box((0, -0.36, 0.64), (0.22, 0.02, 0.12), sp["top2"], bevel=0.01).parent = head
     if sp.get("sash"):
         s = box((0, -0.26, 1.55), (0.2, 0.03, 1.25), sp["top2"], bevel=0.02, rot=(0, math.radians(35), 0)); parts.append(s)
     for p in parts: p.parent = root
