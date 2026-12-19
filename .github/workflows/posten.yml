@@ -1,0 +1,28 @@
+name: Instagram posten
+on:
+  schedule:
+    - cron: "30 16 * * *"   # 17:30 Berlin im Winter (im Sommer 18:30 – dann auf 15:30 stellen)
+  workflow_dispatch:
+jobs:
+  insta:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ergebnisse
+          path: erg
+      - name: Reel posten
+        if: ${{ env.IG_TOKEN != '' }}
+        run: python werkzeuge/insta_post.py erg
+      - name: Merken
+        run: |
+          cd erg
+          git -c user.name="Bramblewick Bot" -c user.email="bramblewickstories@gmail.com" add -A
+          git -c user.name="Bramblewick Bot" -c user.email="bramblewickstories@gmail.com" commit -qm "Instagram gepostet" || true
+          git push -q origin ergebnisse
