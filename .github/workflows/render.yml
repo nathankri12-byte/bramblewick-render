@@ -16,7 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.13" }
+        with:
+          python-version: "3.13"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q -r requirements.txt
       - name: Kokoro-Modell laden
@@ -26,7 +27,9 @@ jobs:
           curl -sSL -O https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
       - run: python werkzeuge/pipeline.py folgen/${{ inputs.folge }} stimme
       - uses: actions/upload-artifact@v4
-        with: { name: stimme, path: folgen/${{ inputs.folge }}/_stimme }
+        with:
+          name: stimme
+          path: folgen/${{ inputs.folge }}/_stimme
       - id: t
         run: python -c "import json;print('liste='+json.dumps(list(range(int('${{ inputs.teile }}')))))" >> $GITHUB_OUTPUT
 
@@ -40,10 +43,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.13" }
+        with:
+          python-version: "3.13"
       - run: pip install -q numpy soundfile bpy==5.3.1
       - uses: actions/download-artifact@v4
-        with: { name: stimme, path: folgen/${{ inputs.folge }}/_stimme }
+        with:
+          name: stimme
+          path: folgen/${{ inputs.folge }}/_stimme
       - name: Rendern
         run: |
           cd folgen/${{ inputs.folge }}
@@ -60,13 +66,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.13" }
+        with:
+          python-version: "3.13"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q numpy opencv-python-headless pillow soundfile
       - uses: actions/download-artifact@v4
-        with: { name: stimme, path: folgen/${{ inputs.folge }}/_stimme }
+        with:
+          name: stimme
+          path: folgen/${{ inputs.folge }}/_stimme
       - uses: actions/download-artifact@v4
-        with: { pattern: bilder-*, path: folgen/${{ inputs.folge }}/render3d, merge-multiple: true }
+        with:
+          pattern: bilder-*
+          path: folgen/${{ inputs.folge }}/render3d
+          merge-multiple: true
       - name: Aufbereiten, Ton, Schnitt
         run: |
           python folgen/${{ inputs.folge }}/aufbereiten.py
