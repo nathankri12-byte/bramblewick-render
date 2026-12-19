@@ -10,11 +10,11 @@ def himmel2(sc):
     w = bpy.data.worlds.new("w2"); sc.world = w; w.use_nodes = True
     nt = w.node_tree; bg = nt.nodes["Background"]
     tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ"); r = nt.nodes.new("ShaderNodeValToRGB")
-    r.color_ramp.elements[0].color = lin("#BFE6FF"); r.color_ramp.elements[1].position = 0.6; r.color_ramp.elements[1].color = lin("#3C9BF0")
+    r.color_ramp.elements[0].color = lin("#A8DAFF"); r.color_ramp.elements[1].position = 0.6; r.color_ramp.elements[1].color = lin("#2A86E8")
     nt.links.new(tc.outputs["Generated"], sep.inputs[0]); nt.links.new(sep.outputs["Z"], r.inputs[0])
     nt.links.new(r.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.1
     bpy.ops.object.light_add(type="SUN", rotation=(math.radians(42), math.radians(-18), math.radians(-40)))
-    s = bpy.context.object.data; s.energy = 4.6; s.angle = math.radians(4); s.color = (1.0, 0.95, 0.86)
+    s = bpy.context.object.data; s.energy = 5.6; s.angle = math.radians(2); s.color = (1.0, 0.95, 0.86)
 
 def wolke(x, y, z, s=1.0):
     for dx, dz, r in ((0, 0, 1.4), (1.3, -0.2, 1.1), (-1.3, -0.25, 1.0), (0.5, 0.6, 1.0), (-0.6, 0.5, 0.9)):
@@ -43,7 +43,7 @@ def auto(x, y, col="#E2463C", rot=0):
 
 def haus2(x, y, w=6.0, h=6.5, pal=0, garage=True):
     wand, dach = PAL_HAUS[pal % len(PAL_HAUS)]
-    box((x, y, h / 2), (w, 5, h), wand, bevel=0.08)
+    box((x, y, h / 2), (w, 5, h), wand, bevel=0.08, tex="ziegel" if pal % 2 else "fein")
     box((x, y, h + 0.2), (w + 0.6, 5.6, 0.4), dach, bevel=0.08)            # Flachdach mit Kante
     box((x, y - 2.55, h * 0.52), (w + 0.2, 0.25, 0.25), dach, bevel=0.05)   # Zierband
     for i in range(2):
@@ -51,22 +51,20 @@ def haus2(x, y, w=6.0, h=6.5, pal=0, garage=True):
             wx = x - w * 0.24 + i * w * 0.48; wz = 1.9 + j * 2.6
             box((wx, y - 2.52, wz), (w * 0.3, 0.12, 1.5), "#FFFFFF", bevel=0.04)
             box((wx, y - 2.58, wz), (w * 0.25, 0.06, 1.28), "#8FCBF2", bevel=0.03, rough=0.08)
-    box((x + w * 0.05, y - 2.54, 1.1), (1.2, 0.14, 2.2), "#6B4A36", bevel=0.05)
+    box((x + w * 0.05, y - 2.54, 1.1), (1.2, 0.14, 2.2), "#6B4A36", bevel=0.05, tex="holz")
     box((x + w * 0.05, y - 3.1, 0.06), (1.8, 1.0, 0.12), "#BFB5A8", bevel=0.03)
     if garage:
         box((x + w * 0.5 + 1.6, y + 0.5, 1.4), (3.2, 4.0, 2.8), wand, bevel=0.06)
         box((x + w * 0.5 + 1.6, y - 1.52, 1.25), (2.6, 0.1, 2.3), "#E8E8EC", bevel=0.03)
 
 def strasse2(length=80):
-    box((0, -6.0, -0.12), (length, 7.0, 0.2), "#55575F", bevel=0, rough=0.6)
+    box((0, -6.0, -0.12), (length, 7.0, 0.2), "#55575F", bevel=0, rough=0.7, tex="asphalt")
     for x in range(-length // 2, length // 2, 4):
         box((x, -6.0, -0.01), (2.0, 0.18, 0.02), "#F6F2E0", bevel=0)
     for yy in (-9.6, -2.4):
         box((0, yy, 0.0), (length, 0.25, 0.25), "#B9B9C0", bevel=0.03)
-    box((0, 0.6, -0.05), (length, 6.0, 0.2), "#D9D3C8", bevel=0, rough=0.7)       # Gehweg
-    for x in range(-length // 2, length // 2, 2):
-        box((x, 0.6, 0.052), (0.04, 6.0, 0.004), "#C2BBAE", bevel=0)
-    box((0, 14, -0.1), (length, 18, 0.2), "#7CCB6A", bevel=0, rough=0.8)           # Rasen hinter den Häusern
+    box((0, 0.6, -0.05), (length, 6.0, 0.2), "#C9C2B6", bevel=0, rough=0.8, tex="stein")       # Gehweg
+    box((0, 14, -0.1), (length, 18, 0.2), "#6BB85A", bevel=0, rough=0.9, tex="gras")           # Rasen hinter den Häusern
 
 def laterne2(x, y):
     cyl((x, y, 2.0), 0.08, 4.0, "#2F3440", verts=12)
@@ -92,9 +90,9 @@ def stadt2(seed=3, x0=-30, x1=30):
 def platz(seed=5):
     """Basketballplatz neben der Straße (für die Huss-Szenen)."""
     stadt2(seed)
-    box((0, 1.2, 0.06), (14, 9, 0.08), "#E0703A", bevel=0, rough=0.5)
+    box((0, 1.2, 0.06), (14, 9, 0.08), "#C8623A", bevel=0, rough=0.6, tex="asphalt")
     box((0, 1.2, 0.105), (12.6, 7.6, 0.01), "#F2F2F2", bevel=0)
-    box((0, 1.2, 0.11), (12.4, 7.4, 0.01), "#E0703A", bevel=0)
+    box((0, 1.2, 0.11), (12.4, 7.4, 0.01), "#C8623A", bevel=0, tex="asphalt")
     cyl((5.6, 1.2, 1.7), 0.1, 3.4, "#3A3A44", verts=12)
     box((5.6, 1.2, 3.6), (0.1, 1.8, 1.1), "#FFFFFF", bevel=0.03)
     bpy.ops.mesh.primitive_torus_add(location=(5.15, 1.2, 3.15), major_radius=0.32, minor_radius=0.03)

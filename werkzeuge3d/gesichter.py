@@ -1,74 +1,54 @@
-"""Anime-Gesichter als PNG (transparent) für die Blockfiguren."""
+"""Schlichte Block-Gesichter (klassischer Avatar-Stil, eigene Zeichnung) als PNG mit Transparenz."""
 from PIL import Image, ImageDraw
-import sys
 
-def face(path, mood="smile", glasses=True, eyes="#3A2416", blush=True, S=1024, moustache=None, old=False):
+def face(path, mood="smile", glasses=False, S=1024, moustache=None, **_):
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     def E(cx, cy, rx, ry, **k): d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], **k)
-    ey = S * 0.47
+    K = "#141414"; ey = S * 0.44
     for sx in (-1, 1):
-        cx = S / 2 + sx * S * 0.17
-        if mood == "schock":
-            E(cx, ey - 6, 80, 104, fill="#FFFFFF")
-            E(cx, ey + 4, 24, 30, fill="#160C06")
-            E(cx - 8, ey - 6, 7, 8, fill="#FFFFFF")
-            d.arc([cx - 60, ey - 190, cx + 60, ey - 120], 200, 340, fill="#4A2C1A", width=16)
-            if glasses:
-                d.rounded_rectangle([cx - 110, ey - 115, cx + 110, ey + 105], radius=70, outline="#1A1A22", width=18)
-            continue
+        cx = S / 2 + sx * S * 0.13
         if mood == "closed":
-            d.arc([cx - 70, ey - 40, cx + 70, ey + 40], 200, 340, fill="#2A1A10", width=16)
+            d.line([(cx - 40, ey), (cx + 40, ey)], fill=K, width=20)
+        elif mood == "schock":
+            E(cx, ey, 72, 80, fill="#FFFFFF", outline=K, width=12); E(cx, ey + 6, 18, 20, fill=K)
         else:
-            E(cx, ey, 62, 84, fill="#FFFFFF")
-            E(cx, ey + 8, 54, 74, fill=eyes)
-            E(cx, ey + 22, 34, 46, fill="#160C06")
-            E(cx - 18, ey - 18, 18, 22, fill="#FFFFFF")
-            E(cx + 20, ey + 32, 8, 9, fill="#FFFFFF")
-            d.arc([cx - 66, ey - 92, cx + 66, ey + 20], 205, 335, fill="#160C06", width=14)  # Lid-Strich
-        by = ey - 140 if mood != "worried" else ey - 130
+            E(cx, ey, 30, 52, fill=K); E(cx - 8, ey - 22, 9, 12, fill="#FFFFFF")
         if mood == "worried":
-            d.line([(cx - 50 * sx * -1, by + 10), (cx + 50 * sx * -1, by - 18)], fill="#4A2C1A", width=16)
-        else:
-            d.arc([cx - 60, by - 10, cx + 60, by + 40], 200, 340, fill="#4A2C1A", width=16)
+            d.line([(cx - 55 * -sx, ey - 105), (cx + 55 * -sx, ey - 75)], fill=K, width=18)
+        if mood in ("schock",):
+            d.line([(cx - 55, ey - 130), (cx + 55, ey - 140 + 20 * sx)], fill=K, width=18)
         if glasses:
-            d.rounded_rectangle([cx - 105, ey - 100, cx + 105, ey + 95], radius=70, outline="#1A1A22", width=18)
-        if blush:
-            E(cx + sx * 40, ey + 140, 62, 26, fill=(255, 140, 150, 150))
+            d.rounded_rectangle([cx - 95, ey - 80, cx + 95, ey + 75], radius=30, outline=K, width=12)
     if glasses:
-        d.line([(S / 2 - 70, ey - 20), (S / 2 + 70, ey - 20)], fill="#1A1A22", width=16)
-    if old:
-        for sx in (-1, 1):
-            cx = S / 2 + sx * S * 0.17
-            d.arc([cx - 70, ey + 60, cx + 70, ey + 110], 200, 340, fill=(160, 110, 90, 160), width=8)
-    my = S * 0.70
+        d.line([(S / 2 - 40, ey - 10), (S / 2 + 40, ey - 10)], fill=K, width=12)
+    my = S * 0.66
     if moustache:
-        d.chord([S / 2 - 120, my - 80, S / 2 + 120, my + 10], 180, 360, fill=moustache)
+        d.rounded_rectangle([S / 2 - 110, my - 60, S / 2 + 110, my - 20], radius=20, fill=moustache)
     if mood == "smile":
-        d.arc([S / 2 - 70, my - 50, S / 2 + 70, my + 40], 20, 160, fill="#3A1A14", width=16)
+        d.arc([S / 2 - 120, my - 110, S / 2 + 120, my + 40], 25, 155, fill=K, width=20)
     elif mood == "grin":
-        d.chord([S / 2 - 90, my - 50, S / 2 + 90, my + 70], 0, 180, fill="#5A1E1E")
-        d.rectangle([S / 2 - 70, my + 8, S / 2 + 70, my + 26], fill="#FFFFFF")
+        d.chord([S / 2 - 130, my - 90, S / 2 + 130, my + 70], 0, 180, fill=K)
+        d.chord([S / 2 - 110, my - 70, S / 2 + 110, my + 10], 0, 180, fill="#FFFFFF")
+    elif mood == "o":
+        E(S / 2, my, 48, 58, fill=K)
+    elif mood == "worried":
+        d.arc([S / 2 - 90, my - 10, S / 2 + 90, my + 90], 205, 335, fill=K, width=20)
     elif mood == "schock":
-        E(S / 2, my + 30, 95, 125, fill="#4A1414")
-        E(S / 2, my + 95, 60, 40, fill="#E0606A")
-        d.rectangle([S / 2 - 70, my - 82, S / 2 + 70, my - 62], fill="#FFFFFF")
-    elif mood in ("o", "worried"):
-        E(S / 2, my + 10, 32, 40, fill="#5A1E1E")
+        E(S / 2, my + 30, 110, 140, fill=K); E(S / 2, my + 120, 60, 36, fill="#D8505A")
     elif mood == "closed":
-        d.arc([S / 2 - 60, my - 40, S / 2 + 60, my + 30], 20, 160, fill="#3A1A14", width=16)
-    bb = int(S * 0.16)
-    im = im.crop((bb, bb, S - bb, S - bb)).resize((S, S))
-    im.save(path)
+        d.arc([S / 2 - 110, my - 100, S / 2 + 110, my + 40], 25, 155, fill=K, width=20)
+    bb = int(S * 0.12)
+    im.crop((bb, bb, S - bb, S - bb)).resize((S, S)).save(path)
 
 if __name__ == "__main__":
     for m in ("smile", "grin", "o", "worried", "closed", "schock"):
-        face(f"face_lily_{m}.png", m, glasses=False, eyes="#2A5A3A")
-        face(f"face_mailman_{m}.png", m, glasses=False, eyes="#2A2A3A", moustache="#3A2A1E", blush=False)
         face(f"face_eli_{m}.png", m, glasses=True)
-        face(f"face_bo_{m}.png", m, glasses=False, eyes="#2A3A20")
-        face(f"face_mayor_{m}.png", m, glasses=False, eyes="#2A2A3A", moustache="#8A8A90", blush=False)
-        face(f"face_granny_{m}.png", m, glasses=True, eyes="#4A3A5A", old=True)
-        face(f"face_baker_{m}.png", m, glasses=False, eyes="#3A2416", moustache="#5A3A22")
-        face(f"face_kid1_{m}.png", m, glasses=False, eyes="#2A2A50")
-        face(f"face_kid2_{m}.png", m, glasses=False, eyes="#4A2A16")
+        face(f"face_bo_{m}.png", m)
+        face(f"face_mayor_{m}.png", m, moustache="#8A8A90")
+        face(f"face_granny_{m}.png", m, glasses=True)
+        face(f"face_baker_{m}.png", m, moustache="#5A3A22")
+        face(f"face_kid1_{m}.png", m)
+        face(f"face_kid2_{m}.png", m)
+        face(f"face_lily_{m}.png", m)
+        face(f"face_mailman_{m}.png", m, moustache="#3A2A1E")
     print("ok")

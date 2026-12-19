@@ -15,14 +15,56 @@ def lin(h):
     return tuple((x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4) for x in c) + (1.0,)
 
 _M = {}
-def mat(h, rough=0.42, spec=0.5, emit=0.0):
-    k = (h, rough, emit)
+def _hex(h, f):
+    h = h.lstrip("#"); return "#" + "".join(f"{max(0, min(255, int(int(h[i:i+2], 16) * f))):02X}" for i in (0, 2, 4))
+
+def mat(h, rough=0.42, spec=0.5, emit=0.0, tex="fein"):
+    """Material mit Oberfläche: fein (leichte Struktur), stein (Pflaster), ziegel, holz, gras, asphalt, streifen, glatt."""
+    k = (h, rough, emit, tex)
     if k in _M: return _M[k]
     m = bpy.data.materials.new(h); m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = lin(h); b.inputs["Roughness"].default_value = rough
     if emit:
         b.inputs["Emission Color"].default_value = lin(h); b.inputs["Emission Strength"].default_value = emit
+    if tex and tex != "glatt" and not emit:
+        tc = nt.nodes.new("ShaderNodeTexCoord"); L = nt.links.new
+        bump = nt.nodes.new("ShaderNodeBump"); L(bump.outputs["Normal"], b.inputs["Normal"])
+        def ramp(fac, a, c):
+            r = nt.nodes.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].color = lin(a); r.color_ramp.elements[1].color = lin(c)
+            L(fac, r.inputs[0]); L(r.outputs[0], b.inputs["Base Color"]); return r
+        if tex in ("stein", "ziegel"):
+            br = nt.nodes.new("ShaderNodeTexBrick")
+            if tex == "ziegel":   # Wände: Ziegel liegen waagerecht (x+y entlang, z nach oben)
+                sp_ = nt.nodes.new("ShaderNodeSeparateXYZ"); ad = nt.nodes.new("ShaderNodeMath"); cb = nt.nodes.new("ShaderNodeCombineXYZ")
+                L(tc.outputs["Object"], sp_.inputs[0]); L(sp_.outputs["X"], ad.inputs[0]); L(sp_.outputs["Y"], ad.inputs[1])
+                L(ad.outputs[0], cb.inputs["X"]); L(sp_.outputs["Z"], cb.inputs["Y"]); L(cb.outputs[0], br.inputs["Vector"])
+            else:
+                L(tc.outputs["Object"], br.inputs["Vector"])
+            br.inputs["Color1"].default_value = lin(_hex(h, 1.04)); br.inputs["Color2"].default_value = lin(_hex(h, 0.86))
+            br.inputs["Mortar"].default_value = lin(_hex(h, 0.62))
+            br.inputs["Scale"].default_value = 1.6 if tex == "stein" else 3.2
+            br.inputs["Mortar Size"].default_value = 0.02 if tex == "stein" else 0.015
+            if tex == "stein": br.inputs["Brick Width"].default_value = 0.5; br.inputs["Row Height"].default_value = 0.5
+            no = nt.nodes.new("ShaderNodeTexNoise"); L(tc.outputs["Object"], no.inputs["Vector"]); no.inputs["Scale"].default_value = 6
+            mx = nt.nodes.new("ShaderNodeMath"); mx.operation = "MULTIPLY"; L(br.outputs["Color"], b.inputs["Base Color"])
+            L(br.outputs["Fac"], bump.inputs["Height"]); bump.inputs["Strength"].default_value = 0.5
+        elif tex == "holz":
+            wv = nt.nodes.new("ShaderNodeTexWave"); L(tc.outputs["Object"], wv.inputs["Vector"])
+            wv.inputs["Scale"].default_value = 3.0; wv.inputs["Distortion"].default_value = 6.0; wv.inputs["Detail"].default_value = 4
+            ramp(wv.outputs["Fac"], _hex(h, 0.78), _hex(h, 1.08)); L(wv.outputs["Fac"], bump.inputs["Height"]); bump.inputs["Strength"].default_value = 0.15
+        elif tex == "streifen":
+            wv = nt.nodes.new("ShaderNodeTexWave"); L(tc.outputs["Object"], wv.inputs["Vector"]); wv.bands_direction = "Z"
+            wv.inputs["Scale"].default_value = 2.2; wv.inputs["Distortion"].default_value = 0.0
+            r = ramp(wv.outputs["Fac"], _hex(h, 0.7), _hex(h, 1.1)); r.color_ramp.interpolation = "CONSTANT"; r.color_ramp.elements[1].position = 0.5
+            bump.inputs["Strength"].default_value = 0.0
+        else:
+            sc_ = {"fein": 40, "gras": 9, "asphalt": 90}.get(tex, 40)
+            no = nt.nodes.new("ShaderNodeTexNoise"); L(tc.outputs["Object"], no.inputs["Vector"])
+            no.inputs["Scale"].default_value = sc_; no.inputs["Detail"].default_value = 6
+            var = {"fein": (0.93, 1.04), "gras": (0.72, 1.15), "asphalt": (0.75, 1.2)}.get(tex, (0.93, 1.04))
+            ramp(no.outputs["Fac"], _hex(h, var[0]), _hex(h, var[1])); L(no.outputs["Fac"], bump.inputs["Height"])
+            bump.inputs["Strength"].default_value = {"fein": 0.12, "gras": 0.4, "asphalt": 0.35}.get(tex, 0.12)
     _M[k] = m; return m
 
 def img_mat(path):
@@ -35,17 +77,17 @@ def img_mat(path):
     except Exception: pass
     return m
 
-def _fin(o, color, bevel, seg=4, rough=0.42):
+def _fin(o, color, bevel, seg=4, rough=0.42, tex="fein"):
     if bevel:
         md = o.modifiers.new("b", "BEVEL"); md.width = bevel; md.segments = seg; md.limit_method = "NONE"
-    if color: o.data.materials.append(mat(color, rough))
+    if color: o.data.materials.append(mat(color, rough, tex=tex))
     for p in o.data.polygons: p.use_smooth = True
     return o
 
-def box(loc, size, color, bevel=0.04, rot=(0, 0, 0), rough=0.42, parent=None):
+def box(loc, size, color, bevel=0.04, rot=(0, 0, 0), rough=0.42, parent=None, tex="fein"):
     bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot)
     o = bpy.context.object; o.scale = [s / 2 for s in size]; bpy.ops.object.transform_apply(scale=True)
-    _fin(o, color, bevel, rough=rough)
+    _fin(o, color, bevel, rough=rough, tex=tex)
     if parent: o.parent = parent
     return o
 
@@ -57,9 +99,9 @@ def hang(top, size, color, ang=(0, 0, 0), bevel=0.04):
     o.location = top; o.rotation_euler = [math.radians(a) for a in ang]
     return _fin(o, color, bevel)
 
-def cyl(loc, r, d, color, rot=(0, 0, 0), verts=40, bevel=0.0):
+def cyl(loc, r, d, color, rot=(0, 0, 0), verts=40, bevel=0.0, tex="fein"):
     bpy.ops.mesh.primitive_cylinder_add(location=loc, radius=r, depth=d, rotation=rot, vertices=verts)
-    return _fin(bpy.context.object, color, bevel)
+    return _fin(bpy.context.object, color, bevel, tex=tex)
 
 def cone(loc, r, d, color, rot=(0, 0, 0), verts=12):
     bpy.ops.mesh.primitive_cone_add(location=loc, radius1=r, depth=d, rotation=rot, vertices=verts)
@@ -75,11 +117,11 @@ FIG = {
     "baker": dict(skin="#E8B48C", top="#F6F4EE", top2="#DAD6CC", pants="#F0EEE6", shoes="#4A3A30",
                   sock_l="#F0EEE6", sock_r="#F0EEE6", hair="#5A3A22", style="chef", glasses=False),
     "kid1": dict(skin="#C68E64", top="#D8506A", top2="#B83E58", pants="#3A3A4A", shoes="#F0F0F0",
-                 sock_l="#F0F0F0", sock_r="#F0F0F0", hair="#1E140E", style="short", glasses=False),
+                 sock_l="#F0F0F0", sock_r="#F0F0F0", hair="#1E140E", style="short", glasses=False, muster="streifen"),
     "kid2": dict(skin="#F4D0B4", top="#7A5AD0", top2="#6448B8", pants="#4A3A2A", shoes="#F0F0F0",
                  sock_l="#F0F0F0", sock_r="#F0F0F0", hair="#C8823A", style="bun", glasses=False),
     "bo": dict(skin="#D9A27A", top="#3BAE7A", top2="#2E8F63", pants="#4A4A5A", shoes="#E9E4DA",
-               sock_l="#F3F1EC", sock_r="#F3F1EC", hair="#2B1D14", style="beanie", hat="#F2C230", glasses=False),
+               sock_l="#F3F1EC", sock_r="#F3F1EC", hair="#2B1D14", style="beanie", hat="#F2C230", glasses=False, muster="streifen"),
     "lily": dict(skin="#F3CDB0", top="#F59AC0", top2="#E0709E", pants="#5A6FB8", shoes="#FFFFFF",
                  sock_l="#FFFFFF", sock_r="#FFFFFF", hair="#E8B040", style="long", glasses=False),
     "mailman": dict(skin="#E9B892", top="#3E6FC2", top2="#E8C23A", pants="#2C3E6A", shoes="#2A2420",
@@ -102,7 +144,7 @@ def figur(who, pos, face="smile", yaw=0.0, arm_l=(0, 0, 0), arm_r=(0, 0, 0), leg
         sh = hang(top, (0.5, 0.6, 0.14), sp["shoes"], ang); sh.data.transform(
             __import__("mathutils").Matrix.Translation((0, -0.05, -0.88))); parts.append(sh)
     # Torso (Hoodie)
-    parts.append(box((0, 0, 1.5), (1.0, 0.5, 1.0), sp["top"], bevel=0.06))
+    parts.append(box((0, 0, 1.5), (1.0, 0.5, 1.0), sp["top"], bevel=0.06, tex=sp.get("muster", "fein")))
     parts.append(box((0, -0.255, 1.28), (0.56, 0.02, 0.26), sp["top2"], bevel=0.03))
     parts.append(box((0, 0.2, 2.0), (0.7, 0.2, 0.12), sp["top2"], bevel=0.04))   # Kapuze hinten
     # Arme
@@ -220,7 +262,7 @@ def stadt(nacht_an=False):
     boden("#CBBFAF", "#B8AC9C")
     haus(-5.0, 10, 5.0, 7.0, "#F4B6C2", "#C65A5A"); haus(5.4, 10, 5.2, 6.4, "#BFE3D0", "#4F74BE")
     haus(-10.5, 10, 5.0, 6.0, "#FFE3A3", "#C6855A"); haus(11.0, 10, 5.0, 7.4, "#C9B8E8", "#6A4FA0")
-    box((0.3, 13, 6), (3.2, 3.2, 12), "#ECD6AA", bevel=0.06)
+    box((0.3, 13, 6), (3.2, 3.2, 12), "#D8C29A", bevel=0.06, tex="ziegel")
     bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=2.6, depth=3.2, location=(0.3, 13, 13.6), rotation=(0, 0, math.radians(45)))
     bpy.context.object.data.materials.append(mat("#C65A5A"))
     cyl((0.3, 11.36, 9.2), 1.25, 0.12, "#5A4632", rot=(math.radians(90), 0, 0), verts=48)
@@ -231,13 +273,10 @@ def stadt(nacht_an=False):
 
 # ---------------- Umgebung
 def boden(col="#D8D0C5", fuge="#C4BAAE", size=40):
-    box((0, 0, -0.1), (size, size, 0.2), col, bevel=0, rough=0.7)
-    for g in range(-size // 2, size // 2 + 1, 2):
-        box((g, 0, 0.002), (0.04, size, 0.004), fuge, bevel=0)
-        box((0, g, 0.002), (size, 0.04, 0.004), fuge, bevel=0)
+    box((0, 0, -0.1), (size, size, 0.2), "#B8A48E", bevel=0, rough=0.8, tex="stein")
 
 def haus(x, y, w, h, col, roof):
-    box((x, y, h / 2), (w, 4, h), col, bevel=0.05)
+    box((x, y, h / 2), (w, 4, h), col, bevel=0.05, tex="ziegel")
     bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=w * 0.76, depth=w * 0.55, location=(x, y, h + w * 0.27),
                                     rotation=(0, 0, math.radians(45)))
     r = bpy.context.object; r.scale = (1, 0.62, 1); r.data.materials.append(mat(roof))
@@ -246,7 +285,7 @@ def haus(x, y, w, h, col, roof):
             wx = x - w * 0.22 + i * w * 0.44; wz = 1.6 + j * 2.0
             box((wx, y - 2.02, wz), (w * 0.26, 0.1, 1.25), "#FFFFFF", bevel=0.03)
             box((wx, y - 2.07, wz), (w * 0.21, 0.06, 1.05), "#FFE7B0", bevel=0.02, rough=0.15)
-    box((x + w * 0.3, y - 2.03, 1.0), (w * 0.2, 0.12, 2.0), "#7A5A44", bevel=0.04)
+    box((x + w * 0.3, y - 2.03, 1.0), (w * 0.2, 0.12, 2.0), "#7A5A44", bevel=0.04, tex="holz")
 
 def himmel(sc, oben="#7FBFF0", unten="#FFE2C2", stark=0.9):
     w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
@@ -276,6 +315,6 @@ def render(sc, out, samples=48, scale=100):
     sc.view_settings.view_transform = "AgX"
     try: sc.view_settings.look = "AgX - Punchy"
     except Exception: pass
-    sc.view_settings.exposure = 0.7
+    sc.view_settings.exposure = 0.45
     sc.render.filepath = out
     bpy.ops.render.render(write_still=True)
