@@ -124,6 +124,8 @@ FIG = {
                sock_l="#F3F1EC", sock_r="#F3F1EC", hair="#2B1D14", style="beanie", hat="#F2C230", glasses=False, muster="streifen"),
     "lily": dict(skin="#F3CDB0", top="#F59AC0", top2="#E0709E", pants="#5A6FB8", shoes="#FFFFFF",
                  sock_l="#FFFFFF", sock_r="#FFFFFF", hair="#E8B040", style="long", glasses=False),
+    "doc": dict(skin="#EEC4A2", top="#F4F6F8", top2="#7FB6E0", pants="#3A4A5A", shoes="#2A2420",
+                sock_l="#3A4A5A", sock_r="#3A4A5A", hair="#C8C8D0", style="bald", glasses=False),
     "mailman": dict(skin="#E9B892", top="#3E6FC2", top2="#E8C23A", pants="#2C3E6A", shoes="#2A2420",
                     sock_l="#2C3E6A", sock_r="#2C3E6A", hair="#3A2A1E", style="cap", hat="#2C4E9A", glasses=False),
 }
