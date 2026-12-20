@@ -1,0 +1,29 @@
+name: YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "pruefen oder hochladen"
+        default: "pruefen"
+jobs:
+  yt:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ergebnisse
+          path: erg
+      - name: YouTube
+        run: python werkzeuge/yt_upload.py ${{ inputs.modus }} erg
+      - name: Merken
+        if: ${{ inputs.modus == 'hochladen' }}
+        run: |
+          git -c user.name="Bramblewick Bot" -c user.email="bramblewickstories@gmail.com" commit -qam "YouTube per API hochgeladen" || true
+          git push -q
