@@ -14,6 +14,10 @@ Produktion postet NICHT und startet posten.yml NICHT.
    Status prüfen bis fertig. Bei Fehler: Log lesen, beheben, neu starten.
 6. Video holen: git fetch origin ergebnisse:refs/remotes/origin/ergebnisse → videos/folge-NNN.mp4; 3 Standbilder prüfen.
 
+## YouTube-Kanal
+Richtiger Kanal: siehe YOUTUBE_KANAL.txt (bramblewickstories@gmail.com, UCJ09JDHeKcDPz-8DlAO3Apg).
+NIEMALS das Konto „Edda“ / kickoff@edda.team oder dessen alten Kanal benutzen. Alte Einträge: gepostet_edda_alt.txt.
+
 ## Meldungen
 - Die Inhaberin will KEINE Nachrichten im Chat und KEINE Push-Meldungen, wenn alles klappt. Kein SendUserMessage, kein SendUserFile bei Erfolg.
 - NUR bei einem Fehler, den du nicht selbst beheben kannst: Fehler-Mail auslösen mit
