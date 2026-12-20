@@ -1,7 +1,8 @@
 name: Instagram posten
 on:
   schedule:
-    - cron: "30 16 * * *"   # 17:30 Berlin im Winter (im Sommer 18:30 – dann auf 15:30 stellen)
+    - cron: "30 15 * * *"   # 17:30 Berlin Sommerzeit
+    - cron: "30 16 * * *"   # 17:30 Berlin Winterzeit
   workflow_dispatch:
 jobs:
   insta:
@@ -19,7 +20,9 @@ jobs:
           path: erg
       - name: Reel posten
         if: ${{ env.IG_TOKEN != '' }}
-        run: python werkzeuge/insta_post.py erg
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Europe/Berlin date +%H)" != "17" ]; then echo "Nicht 17 Uhr in Berlin – übersprungen."; exit 0; fi
+          python werkzeuge/insta_post.py erg
       - name: Merken
         run: |
           cd erg
