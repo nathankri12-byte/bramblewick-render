@@ -1,0 +1,15 @@
+name: Fehler melden
+run-name: "FEHLER: ${{ inputs.text }}"
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Was ist kaputt?"
+        required: true
+jobs:
+  melden:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::${{ inputs.text }}"
+          exit 1   # absichtlich rot -> GitHub schickt eine Fehler-Mail an den Kontoinhaber

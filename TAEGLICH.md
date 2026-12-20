@@ -14,5 +14,11 @@ Produktion postet NICHT und startet posten.yml NICHT.
    Status prüfen bis fertig. Bei Fehler: Log lesen, beheben, neu starten.
 6. Video holen: git fetch origin ergebnisse:refs/remotes/origin/ergebnisse → videos/folge-NNN.mp4; 3 Standbilder prüfen.
 
+## Meldungen
+- Die Inhaberin will KEINE Nachrichten im Chat und KEINE Push-Meldungen, wenn alles klappt. Kein SendUserMessage, kein SendUserFile bei Erfolg.
+- NUR bei einem Fehler, den du nicht selbst beheben kannst: Fehler-Mail auslösen mit
+  gh api -X POST repos/nathankri12-byte/bramblewick-render/actions/workflows/fehler.yml/dispatches -f ref=main -f "inputs[text]=<kurz auf Deutsch, was kaputt ist, max. 120 Zeichen>"
+  (GitHub schickt dann eine Mail an das GitHub-Konto der Inhaberin.)
+
 ## Grenzen
 Nichts Kostenpflichtiges buchen, nur Python-Pakete im Arbeitsbereich installieren, keine Konten anlegen, keine Einstellungen ändern, nichts löschen.
