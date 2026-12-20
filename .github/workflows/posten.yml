@@ -9,7 +9,7 @@ jobs:
     permissions:
       contents: write
     env:
-      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_USER_ID: "17841464298216240"
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
     steps:
       - uses: actions/checkout@v4

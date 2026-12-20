@@ -1,8 +1,8 @@
 """Postet die nächste noch nicht gepostete Folge als Instagram-Reel (Instagram API with Instagram Login).
 Braucht Secrets IG_USER_ID, IG_TOKEN. Merkt sich gepostete Folgen in insta_gepostet.txt (Zweig ergebnisse)."""
 import os, re, sys, time, json, subprocess, urllib.request, urllib.parse, ast
-API = "https://graph.instagram.com/v23.0"
-UID, TOK = os.environ["IG_USER_ID"], os.environ["IG_TOKEN"]
+API = "https://graph.facebook.com/v23.0"   # Token aus Unified Login (EAA...)
+UID, TOK = os.environ.get("IG_USER_ID") or "17841464298216240", os.environ["IG_TOKEN"]
 REPO = os.environ.get("GITHUB_REPOSITORY", "nathankri12-byte/bramblewick-render")
 
 def call(path, data=None):
