@@ -514,7 +514,8 @@ def s19(sc, t, nr):  # Bos Ziegel HOLD NO fallen auf die Schnüre – alles krac
     wort("HOLD NO", (0.4, 0.2, 0), 0.48, "ziegel", z_fn=lambda i: faellt(t, 0.2 + i * 0.03, 3.6, 0.48, 14),
          rot_fn=lambda i: (6 * math.sin(i), 0, 8 * math.sin(i * 2)))
     for i, ch in enumerate("HAPPY"):
-        z = 4.6 + 0.25 * math.sin(t * 1.7 + i * 1.3) if t < tf else faellt(t, tf + i * 0.04, 4.6, 0.5, 14)
+        z = faellt(t, tf + i * 0.04, 4.6, 0.5, 14) if t >= tf else None
+        if z is None: z = 4.6 + 0.25 * math.sin(min(t, tf) * 1.7 + i * 1.3)
         p = (hand[0] - 1.2 + i * 0.6, hand[1] - 0.3, z)
         buchstabe(ch, p, 0.5, "eli", i, rot=(0, 30 * min(1, max(0, t - tf)) * math.sin(i * 3), 0))
         if t < tf: schnuere(hand, (p[0], p[1], p[2] - 0.2))
