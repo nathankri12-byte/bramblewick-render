@@ -1,9 +1,15 @@
 name: Instagram posten
 on:
-  schedule:
-    - cron: "30 15 * * *"   # 17:30 Berlin Sommerzeit
-    - cron: "30 16 * * *"   # 17:30 Berlin Winterzeit
+  schedule:   # GitHub ist oft Stunden verspätet: mehrere Starts, insta_post.py entscheidet (Berliner Zeit)
+    - cron: "7 9-21 * * *"
   workflow_dispatch:
+    inputs:
+      modus:
+        description: "liste = nur anzeigen, jetzt = nächste Folge sofort posten"
+        default: "liste"
+concurrency:
+  group: instagram
+  cancel-in-progress: false
 jobs:
   insta:
     runs-on: ubuntu-latest
@@ -21,8 +27,7 @@ jobs:
       - name: Reel posten
         if: ${{ env.IG_TOKEN != '' }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Europe/Berlin date +%H)" != "17" ]; then echo "Nicht 17 Uhr in Berlin – übersprungen."; exit 0; fi
-          python werkzeuge/insta_post.py erg
+          python werkzeuge/insta_post.py erg "${{ inputs.modus || 'zeitplan' }}"
       - name: Merken
         run: |
           cd erg
