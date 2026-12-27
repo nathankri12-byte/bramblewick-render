@@ -14,7 +14,13 @@ def call(path, data=None):
     try:
         return json.load(urllib.request.urlopen(req, timeout=120))
     except urllib.error.HTTPError as e:
-        print("Fehler:", e.read().decode()); raise
+        txt = e.read().decode(); print("Fehler:", txt)
+        if MODUS == "zeitplan":
+            f = os.path.join(sys.argv[1], "insta_fehler.txt")
+            if os.path.exists(f) and open(f).read().strip() == HEUTE:
+                print("Heute schon gemeldet."); sys.exit(0)
+            open(f, "w").write(HEUTE + "\n")
+        raise
 
 JETZT = datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Berlin"))
 HEUTE = JETZT.strftime("%Y-%m-%d")

@@ -1,7 +1,7 @@
 # Täglicher Ablauf – Bramblewick Stories (für Claude-Läufe)
 
 Sprache mit der Inhaberin: Deutsch, kurze Sätze. Erzählsprache der Folgen: Englisch.
-Posten machen andere Abläufe: YouTube = Aufgabe „YouTube vorplanen“ (Mac), Instagram = GitHub-Workflow posten.yml (17:30 Berlin).
+Posten machen andere Abläufe: YouTube = Aufgabe „YouTube vorplanen“ (Mac), Instagram = GitHub-Workflow posten.yml (ab 17 Uhr Berlin eine Folge; bei Rückstand zusätzlich eine ab 12 Uhr).
 Produktion postet NICHT und startet posten.yml NICHT.
 
 ## Produktion einer Folge
