@@ -1,0 +1,14 @@
+[0;93m2026-12-28 21:27:33.588650604 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:05<00:00,  1.32s/it]Fetching 4 files: 100%|██████████| 4/4 [00:05<00:00,  1.32s/it]
+  0%|                                               | 0.00/461M [00:00<?, ?iB/s]  9%|███▍                                   | 40.8M/461M [00:00<00:01, 428MiB/s] 18%|██████▉                                | 81.6M/461M [00:00<00:00, 399MiB/s] 26%|██████████▍                             | 120M/461M [00:00<00:00, 390MiB/s] 34%|█████████████▌                          | 157M/461M [00:00<00:00, 381MiB/s] 42%|████████████████▊                       | 193M/461M [00:00<00:00, 370MiB/s] 50%|███████████████████▊                    | 229M/461M [00:00<00:00, 368MiB/s] 57%|██████████████████████▉                 | 264M/461M [00:00<00:00, 365MiB/s] 65%|█████████████████████████▉              | 299M/461M [00:00<00:00, 365MiB/s] 72%|████████████████████████████▉           | 334M/461M [00:00<00:00, 366MiB/s] 80%|███████████████████████████████▉        | 369M/461M [00:01<00:00, 366MiB/s] 88%|███████████████████████████████████     | 404M/461M [00:01<00:00, 369MiB/s] 95%|██████████████████████████████████████▏ | 440M/461M [00:01<00:00, 369MiB/s]100%|████████████████████████████████████████| 461M/461M [00:01<00:00, 373MiB/s]
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+0 1.0 19.9 s  Hunger auf richtig gute Pizza? In der Pizzeria Roma wird jeder Teig noch von Hand gemacht. Heiß aus dem Ofen, knusprig und genauso wie du sie magst. Bring deine Freunde mit, deine Familie oder gönn dir einfach selbst was Gutes. Pizzeria Roma mitten in Köln. Wir freuen uns auf Dich!
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+1 1.0 18.6 s  Hunger auf richtig gute Pizza? In der Pizzeria Roma wird jeder Teig noch von Hand gemacht. Heiß aus dem Ofen, Knusprig und genauso wie du sie magst. Bring deine Freunde mit, deine Familie oder gönn dir einfach selbst was Gutes. Pizzeria Roma mitten in Köln. Wir freuen uns auf dich!
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+2 1.0 28.3 s  Hunger auf richtig gute Pizza? In der Pizzeria Roma wird jeder Teig noch von Hand gemacht. Heiß aus dem Ofen, knusprig und genauso wie du sie magst. Bring deine Freunde mit, deine Familie oder gönn dir einfach selbst was Gutes. Pizzeria Roma mitten in Köln. Wir freuen uns auf dich.

@@ -1,0 +1,32 @@
+Model name:                              AMD EPYC 9V45 96-Core Processor
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF Wan2_2-TI2V-5B-Turbo-Q4_0.gguf 3.03 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+city96/umt5-xxl-encoder-gguf umt5-xxl-encoder-Q5_K_M.gguf 4.15 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Comfy-Org/Wan_2.2_ComfyUI_Repackaged split_files/vae/wan2.2_vae.safetensors 1.41 GB
+60s [I] Detected model family: Wan 2.2 TI2V (wan.gguf) --- generation.cpp:141
+60s [I] Wan2.2-TI2V-5B --- wan.hpp:963
+60s [I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:74
+60s [I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+60s [I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+60s [I] Diffusion model weights: 2892.18 MiB --- model_runtime.cpp:513
+60s [I] Conditioner model weights: 3947.75 MiB --- model_runtime.cpp:513
+60s [I] VAE weights: 21.79 MiB --- model_runtime.cpp:513
+60s [I] loading 64/128 tensors from /home/runner/work/bramblewick-render/bramblewick-render/m/tae.safetensors --- model_loader.cpp:1329
+60s 
+62s [I] vae_encode completed in 1.66 s --- executor.cpp:22
+77s [I] encode_prompt completed in 15.22 s --- executor.cpp:22
+77s [I] running in FLOW mode --- denoising_parameterization.cpp:67
+77s [I] get_sigmas with discrete scheduler --- denoiser.hpp:1138
+77s [I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+459s 
+849s |============>                                     | 1/4 - 381.77s/it - ETA 19:05[K
+1240s |=========================>                        | 2/4 - 390.19s/it - ETA 12:51[K
+1634s |=====================================>            | 3/4 - 390.37s/it - ETA 06:27[K
+1634s |==================================================| 4/4 - 393.79s/it[K
+1634s [I] sample completed in 1556.16 s --- executor.cpp:22
+1663s [I] vae_decode completed in 28.78 s --- executor.cpp:22
+1663s [I] DGL execution completed in 1602.71 s --- executor.cpp:22
+1663s [I] save result video to 'erg/genuss.avi' --- main.cpp:544
+Szene fertig 1664s
