@@ -1,0 +1,81 @@
+name: Film mit Menschen (Test)
+on:
+  push:
+    branches: [menschen]
+permissions:
+  contents: write
+concurrency:
+  group: menschen-test
+  cancel-in-progress: true
+jobs:
+  bau:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache@v4
+        id: c
+        with: { path: sd, key: sdcpp-avx2-1 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 --recursive --shallow-submodules https://github.com/leejet/stable-diffusion.cpp q
+          cmake -S q -B b -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DBUILD_SHARED_LIBS=OFF >/dev/null
+          cmake --build b -j4 --target sd-cli 2>&1 | tail -3
+          mkdir -p sd && cp b/bin/sd-cli sd/
+      - uses: actions/upload-artifact@v4
+        with: { name: sd, path: sd }
+  szene:
+    needs: bau
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: baecker, f: 49, s: 11, bild: "Candid documentary photograph of a real Italian pizza maker in his forties with short beard and flour on his apron, stretching pizza dough by hand in a small cosy restaurant kitchen, wood-fired oven glowing behind him, warm natural light, focused gentle smile, shot on Sony A7 IV, 50mm f/1.8, shallow depth of field, realistic skin texture, vertical composition", bew: "The pizza maker stretches the dough with both hands, flour dust floats in the warm light, he looks up and smiles slightly, subtle handheld camera, realistic natural motion" }
+          - { n: gaeste, f: 49, s: 12, bild: "Candid photograph of a group of three adult friends in their thirties laughing together at a table in a cosy Italian restaurant in the evening, a fresh pizza on the wooden table, warm lamps, one woman lifting a slice with melted cheese, natural expressions, shot on Canon R5, 35mm f/2, realistic skin texture, film look, vertical composition", bew: "The friends laugh and talk, the woman lifts the pizza slice and the cheese stretches, slow push in camera, warm light, realistic natural motion" }
+          - { n: inhaberin, f: 81, s: 13, bild: "Portrait photograph of a friendly woman in her fifties, restaurant owner, dark apron, standing in the doorway of her small restaurant on a European city street at golden hour, looking into the camera with a genuine smile, wrinkles, realistic skin texture, 85mm f/1.8, vertical composition", bew: "She smiles warmly at the camera, nods slightly and gestures an invitation to come in, hair moves lightly in the wind, slow push in, realistic natural motion" }
+          - { n: ofen, f: 49, s: 14, bild: "Close-up photograph of a pizza with bubbling mozzarella and basil being pulled out of a stone oven on a wooden peel, flames in the background, steam rising, a cook's hands visible, macro food photography, shallow depth of field, realistic, vertical composition", bew: "The pizza is pulled out of the oven, cheese bubbles, steam rises, flames flicker, slow camera move, realistic" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: sd, path: sd }
+      - run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc; sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q huggingface_hub; chmod +x sd/sd-cli menschen/szene.sh; lscpu | grep Model.name; free -g | head -2
+          mkdir -p erg; set -o pipefail
+          menschen/szene.sh ${{ matrix.n }} 480 832 ${{ matrix.f }} ${{ matrix.s }} "Photo. ${{ matrix.bild }}" "${{ matrix.bew }}" 2>&1 | tee erg/${{ matrix.n }}.log
+        shell: bash
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "erg-${{ matrix.n }}", path: erg }
+  stimme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: { m: [qwen, voxcpm, chatterbox] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - shell: bash
+        run: |
+          mkdir -p erg; set -o pipefail; sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg sox libsndfile1 >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          case ${{ matrix.m }} in qwen) pip install -q qwen-tts;; voxcpm) pip install -q voxcpm;; *) pip install -q chatterbox-tts;; esac
+          pip install -q soundfile 2>&1 | tail -2
+          python menschen/stimme.py ${{ matrix.m }} 2>&1 | tee erg/stimme-${{ matrix.m }}.log | tail -30
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "erg-stimme-${{ matrix.m }}", path: erg }
+      - if: always()
+        name: Zwischenstand
+        run: |
+          mkdir -p /tmp/z && cp erg/* /tmp/z/ && cd /tmp/z && git init -q -b x && git add -A && git -c user.name=KNUX -c user.email=noreply@users.noreply.github.com commit -qm Stimme && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" x:menschen-stimme-${{ matrix.m }}
+  sammeln:
+    needs: [szene, stimme]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "erg-*", path: erg, merge-multiple: true }
+      - run: |
+          cd erg && git init -q -b x && git add -A && git -c user.name=KNUX -c user.email=noreply@users.noreply.github.com commit -qm Ergebnis && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" x:menschen-ergebnis
