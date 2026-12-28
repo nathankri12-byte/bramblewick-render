@@ -1,11 +1,11 @@
 name: Film mit Menschen (Test)
 on:
   push:
-    branches: [menschen]
+    branches: [menschen2]
 permissions:
   contents: write
 concurrency:
-  group: menschen-test
+  group: menschen-test2
   cancel-in-progress: true
 jobs:
   bau:
@@ -30,10 +30,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { n: baecker, f: 49, s: 11, bild: "Candid documentary photograph of a real Italian pizza maker in his forties with short beard and flour on his apron, stretching pizza dough by hand in a small cosy restaurant kitchen, wood-fired oven glowing behind him, warm natural light, focused gentle smile, shot on Sony A7 IV, 50mm f/1.8, shallow depth of field, realistic skin texture, vertical composition", bew: "The pizza maker stretches the dough with both hands, flour dust floats in the warm light, he looks up and smiles slightly, subtle handheld camera, realistic natural motion" }
-          - { n: gaeste, f: 49, s: 12, bild: "Candid photograph of a group of three adult friends in their thirties laughing together at a table in a cosy Italian restaurant in the evening, a fresh pizza on the wooden table, warm lamps, one woman lifting a slice with melted cheese, natural expressions, shot on Canon R5, 35mm f/2, realistic skin texture, film look, vertical composition", bew: "The friends laugh and talk, the woman lifts the pizza slice and the cheese stretches, slow push in camera, warm light, realistic natural motion" }
-          - { n: inhaberin, f: 81, s: 13, bild: "Portrait photograph of a friendly woman in her fifties, restaurant owner, dark apron, standing in the doorway of her small restaurant on a European city street at golden hour, looking into the camera with a genuine smile, wrinkles, realistic skin texture, 85mm f/1.8, vertical composition", bew: "She smiles warmly at the camera, nods slightly and gestures an invitation to come in, hair moves lightly in the wind, slow push in, realistic natural motion" }
-          - { n: ofen, f: 49, s: 14, bild: "Close-up photograph of a pizza with bubbling mozzarella and basil being pulled out of a stone oven on a wooden peel, flames in the background, steam rising, a cook's hands visible, macro food photography, shallow depth of field, realistic, vertical composition", bew: "The pizza is pulled out of the oven, cheese bubbles, steam rises, flames flicker, slow camera move, realistic" }
+          - { n: flammen, f: 49, s: 21, art: turbo, tae: "1", bild: "Photograph inside a small Italian pizzeria kitchen, a young female pizza chef in her late twenties with tied-back hair and black t-shirt slides a pizza into a blazing wood-fired brick oven with a long peel, orange firelight on her face, sparks, shot on Sony A7 IV, 35mm f/1.8, realistic skin texture, documentary style, vertical composition", bew: "She slides the pizza into the oven with the peel, flames flicker and light her face, sparks rise, subtle handheld camera, realistic natural motion" }
+          - { n: genuss, f: 33, s: 22, art: turbo, tae: "0", bild: "Candid close-up photograph of a man in his sixties with grey hair and glasses sitting in a cosy Italian restaurant, biting into a slice of pizza with eyes closed in delight, warm evening light, realistic skin texture and wrinkles, 50mm f/1.8, shallow depth of field, vertical composition", bew: "He takes a bite of the pizza slice, chews slowly, smiles with closed eyes and nods, slow push in, realistic natural motion" }
+          - { n: paar, f: 49, s: 23, art: fast, tae: "1", bild: "Candid photograph of a woman in her thirties sitting alone by the window of a small Italian restaurant in the evening, a pizza and a glass of water in front of her, she looks relaxed and happy, soft window light and warm lamps, reflections in the glass, realistic skin texture, 50mm f/1.8, film look, vertical composition", bew: "She lifts a slice of pizza, smiles and looks out of the window, lights of passing cars in the reflections, slow camera slide, realistic natural motion" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -44,7 +43,7 @@ jobs:
           menschen/szene.sh ${{ matrix.n }} 480 832 ${{ matrix.f }} ${{ matrix.s }} "Photo. ${{ matrix.bild }}" "${{ matrix.bew }}" 2>&1 | tee erg/${{ matrix.n }}.log
           menschen/ablegen.sh ${{ matrix.n }}
         shell: bash
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env: { GH_TOKEN: "${{ github.token }}", ART: "${{ matrix.art }}", TAE: "${{ matrix.tae }}" }
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "erg-${{ matrix.n }}", path: erg }
@@ -56,4 +55,4 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: "erg-*", path: erg, merge-multiple: true }
       - run: |
-          cd erg && git init -q -b x && git add -A && git -c user.name=KNUX -c user.email=noreply@users.noreply.github.com commit -qm Ergebnis && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" x:menschen-ergebnis
+          cd erg && git init -q -b x && git add -A && git -c user.name=KNUX -c user.email=noreply@users.noreply.github.com commit -qm Ergebnis && git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" x:menschen-ergebnis2
