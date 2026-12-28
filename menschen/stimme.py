@@ -6,7 +6,11 @@ def ab(n, w, r): w = np.asarray(w).squeeze().astype("float32"); sf.write(f"erg/{
 if art == "qwen":
     import torch; from qwen_tts import Qwen3TTSModel
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.float32)
-    for n, i in {"frau": "Eine warme, natürliche Frauenstimme Anfang dreißig, Muttersprachlerin Hochdeutsch. Spricht locker und freundlich wie zu einer Freundin, mit lebendiger Betonung und einem hörbaren Lächeln, nicht wie eine Ansage.", "mann": "Eine sympathische, leicht raue Männerstimme um die vierzig, Muttersprachler Hochdeutsch. Entspannt, nahbar, erzählt wie in einem Kinowerbespot, natürliche Pausen und Betonung."}.items():
+    for n, i in {
+        "frau2": "Weiblich, Mitte dreißig, Muttersprachlerin Hochdeutsch. Klingt wie eine echte Person im Gespräch, nicht wie eine Sprecherin: locker, warm, leicht amüsiert, mit wechselndem Tempo, kleinen Atempausen und natürlicher Satzmelodie. Nahes Mikrofon.",
+        "frau3": "Weiblich, Ende vierzig, tiefe, samtige, ruhige Stimme, Hochdeutsch. Hochwertiger Kinowerbespot, intim und glaubwürdig, langsam, mit echten Pausen und leisem Lächeln.",
+        "mann2": "Männlich, Anfang dreißig, Muttersprachler Hochdeutsch. Klingt wie ein guter Freund, der etwas empfiehlt: spontan, begeistert aber nicht übertrieben, natürliche Betonung, kleine Atempausen. Nahes Mikrofon.",
+        "mann3": "Männlich, Mitte fünfzig, tiefe warme rauchige Stimme, Hochdeutsch. Erzähler einer Dokumentation, ruhig, glaubwürdig, mit echten Pausen."}.items():
         w, r = m.generate_voice_design(text=" ".join(T), language="German", instruct=i); ab("qwen-" + n, w[0], r)
 elif art == "voxcpm":
     from voxcpm import VoxCPM
