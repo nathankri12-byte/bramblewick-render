@@ -22,7 +22,9 @@ for i, s in enumerate(plan["szenen"]): start.append(0.0 if i == 0 else max(start
 start = [round(t * FPS) / FPS for t in start]; grenzen = start + [round(ende * FPS) / FPS]
 teile = []
 for i, s in enumerate(plan["szenen"]):
-    d = grenzen[i + 1] - grenzen[i]; q = os.path.join(clips, s["name"] + ".mp4"); l = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", q])); dehn = max(1.0, min(1.9, d / l * 1.01)); z = f"teil{i}.mp4"; bilder = round(d * FPS)
+    d = grenzen[i + 1] - grenzen[i]; q = os.path.join(clips, s["name"] + ".mp4"); l = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", q])); voll = d / l > 1.95
+    if voll: lauf("-i", q, "-filter_complex", "[0:v]split[a][b];[b]reverse,trim=start_frame=1,setpts=PTS-STARTPTS[r];[a][r]concat=n=2:v=1[v]", "-map", "[v]", "-c:v", "libx264", "-crf", 12, f"hin{i}.mp4"); q = f"hin{i}.mp4"; l = l * 2  # vor und zurück statt Standbild
+    dehn = max(1.0, min(1.9, d / l * 1.01)); z = f"teil{i}.mp4"; bilder = round(d * FPS)
     zoom = 1.0 + 0.045 * d / 4; richt = (i % 2 == 0)
     f = f"setpts={dehn}*PTS," + (f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1," if dehn > 1.05 else f"fps={FPS},") + f"tpad=stop_mode=clone:stop_duration=4,scale={B*2}:{H*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={B*2}:{H*2}," + f"zoompan=z='{'1+' if richt else f'{zoom}-'}{zoom-1}*on/{bilder}':x='iw/2-(iw/zoom/2)':y='ih*0.45-(ih/zoom*0.45)':d=1:s={B}x{H}:fps={FPS},unsharp=5:5:0.5,eq=contrast=1.04:saturation=1.06,noise=alls=4:allf=t,trim=end_frame={bilder},setpts=PTS-STARTPTS,format=yuv420p"
     lauf("-i", q, "-vf", f, "-an", "-c:v", "libx264", "-preset", "fast", "-crf", 15, z); teile.append(z); print(s["name"], round(d, 2), "s, gedehnt x", round(dehn, 2), flush=True)
@@ -61,26 +63,26 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: U,Poppins,66,&H00FFFFFF,&H00FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,0,0,1,2,3,2,90,90,430,1
-Style: N,Poppins,124,&H00FFFFFF,&H00FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,-2,0,1,0,3,5,80,80,0,1
-Style: K,Poppins,52,&H00FFFFFF,&H00FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,0,0,1,0,2,5,80,80,0,1
-Style: H,Poppins,24,&H50FFFFFF,&H50FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,0,0,1,0,1,3,40,40,40,1
+Style: U,Poppins,88,&H00FFFFFF,&H00FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,-1,0,1,3,4,2,70,70,400,1
+Style: N,Poppins,132,&H00FFFFFF,&H00FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,-2,0,1,0,3,5,80,80,0,1
+Style: K,Poppins,62,&H00FFFFFF,&H00FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,0,0,1,0,2,5,80,80,0,1
+Style: H,Poppins,30,&H50FFFFFF,&H50FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,0,0,1,0,1,3,40,40,40,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 schluss = grenzen[-2]; c = []; k = 0
-def blk(c): return f"Dialogue: 0,{z(von[c[0]]-.05)},{z(min(schluss - .05, bis[c[-1]] + .25))},U,,0,0,0,,{{\\fad(120,100)}}{' '.join(soll[i] for i in c)}\n"
-letzte = n - len(plan["szenen"][-1]["text"].split())
+def blk(c): return f"Dialogue: 0,{z(von[c[0]]-.05)},{z(min(schluss - .05, bis[c[-1]] + .25, von[c[-1] + 1] - .06))},U,,0,0,0,,{{\\fad(120,100)}}{' '.join(soll[i] for i in c)}\n"
+letzte = len(soll) - len(plan["szenen"][-1]["text"].split())
 for i in range(letzte):
     c.append(i); l = len(" ".join(soll[j] for j in c))
     if re.search(r"[.!?,]$", soll[i]) and l > 7 or l >= 17 and letzte - 1 - i != 1 or i == letzte - 1 or von[i + 1] - bis[i] > .4: ass += blk(c); c = []
-e = z(ende); name = plan["name"]; y = 760
+e = z(ende); name = plan["name"]; y = 1180
 wn = name.split(); zeilen = name if len(name) <= 13 else "\\N".join([" ".join(wn[:max(1, len(wn) // 2)]), " ".join(wn[max(1, len(wn) // 2):])]).strip()
 ass += f"Dialogue: 1,{z(schluss+.35)},{e},N,,0,0,0,,{{\\pos(540,{y})\\fad(350,0)\\fscx94\\fscy94\\t(0,900,\\fscx100\\fscy100)}}{zeilen}\n"
-ass += f"Dialogue: 1,{z(schluss+.9)},{e},K,,0,0,0,,{{\\pos(540,{y+250})\\fad(400,0)}}{plan['ort']}\\N{plan['kontakt']}\n"
+ass += f"Dialogue: 1,{z(schluss+.9)},{e},K,,0,0,0,,{{\\pos(540,{y+230})\\fad(400,0)}}{plan['ort']}\\N{plan['kontakt']}\n"
 ass += f"Dialogue: 1,{z(0)},{e},H,,0,0,0,,Mit KI erstellt\n"
 open("schrift.ass", "w").write(ass); open("liste.txt", "w").write("".join(f"file '{t}'\n" for t in teile))
-dunkel = f"drawbox=0:0:iw:ih:black@0.42:t=fill:enable='gte(t,{schluss+.25})'"
+dunkel = f"colorchannelmixer=rr=.52:gg=.5:bb=.5:enable='gte(t,{schluss+.3})'"
 lauf("-f", "concat", "-i", "liste.txt", "-i", "ton.wav", "-vf", f"{dunkel},ass=schrift.ass:fontsdir={FONT},fade=t=in:d=0.35,fade=t=out:st={ende-.5}:d=0.5", "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", 48000, "-c:v", "libx264", "-preset", "medium", "-crf", 19, "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-metadata", "comment=KI-generiert", "-movflags", "+faststart", "-t", ende, aus)
 print("Film", round(ende, 1), "s")
