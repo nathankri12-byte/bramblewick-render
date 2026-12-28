@@ -1,0 +1,90 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+leejet/Z-Image-Turbo-GGUF z_image_turbo-Q4_K.gguf 3.86 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+unsloth/Qwen3-4B-Instruct-2507-GGUF Qwen3-4B-Instruct-2507-Q4_K_M.gguf 2.5 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Comfy-Org/z_image_turbo split_files/vae/ae.safetensors 0.34 GB
+geladen 42s
+[I] Detected model family: Z-Image (zimage.gguf) --- generation.cpp:141
+[I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:74
+[I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+[I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+[I] Diffusion model weights: 3685.21 MiB --- model_runtime.cpp:513
+[I] Conditioner model weights: 2375.91 MiB --- model_runtime.cpp:513
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[I] VAE weights: 160.00 MiB --- model_runtime.cpp:513
+[I] loading 386/398 tensors from /home/runner/.cache/huggingface/hub/blobs/bf/bf52d44a54b81d44219833556849529ee96f09da673a38783dddc2e2eaf17881 --- model_loader.cpp:1329
+
+  |#                                                 |   1/386 -   0.00MB/s[K
+  |###################################               | 266/386 -   7.85GB/s[K
+  |##################################################| 386/386 -   5.61GB/s[K
+[I] loading tensors completed, taking 0.40s (read: 0.28s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1602
+[I] encode_prompt completed in 2.75 s --- executor.cpp:22
+[I] running in FLOW mode --- denoising_parameterization.cpp:67
+[I] get_sigmas with discrete scheduler --- denoiser.hpp:1138
+[I] sampling started: method=euler, steps=8 --- sampling.cpp:59
+
+[I] sample completed in 478.07 s --- executor.cpp:22
+[I] vae_decode completed in 38.14 s --- executor.cpp:22
+[I] DGL execution completed in 519.66 s --- executor.cpp:22
+[I] save result image 0 to 'erg/genuss.png' (success) --- main.cpp:494
+[I] 1/1 images saved --- main.cpp:570
+Bild fertig 562s
+remote: 
+remote: Create a pull request for 'm-genuss' on GitHub by visiting:        
+remote:      https://github.com/nathankri12-byte/bramblewick-render/pull/new/m-genuss        
+remote: 
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF Wan2_2-TI2V-5B-Turbo-Q4_0.gguf 3.03 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+city96/umt5-xxl-encoder-gguf umt5-xxl-encoder-Q5_K_M.gguf 4.15 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Comfy-Org/Wan_2.2_ComfyUI_Repackaged split_files/vae/wan2.2_vae.safetensors 1.41 GB
+613s [I] Detected model family: Wan 2.2 TI2V (wan.gguf) --- generation.cpp:141
+613s [I] Wan2.2-TI2V-5B --- wan.hpp:963
+613s [I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:74
+613s [I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+613s [I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+613s [I] Diffusion model weights: 2892.18 MiB --- model_runtime.cpp:513
+613s [I] Conditioner model weights: 3947.75 MiB --- model_runtime.cpp:513
+613s [I] using VAE for encoding / decoding --- component_builders.cpp:187
+613s [I] VAE weights: 1344.24 MiB --- model_runtime.cpp:513
+613s [I] loading 82/196 tensors from /home/runner/.cache/huggingface/hub/blobs/53/53b5f2941a82a2494fd4315151050f9022eefcea4bcc51e0e15b99079f92947f --- model_loader.cpp:1329
+613s 
+617s 
+621s |=====>                                            |  1/10 -   4.22s/it - ETA 00:37[K
+625s |==========>                                       |  2/10 -   3.66s/it - ETA 00:31[K
+628s |===============>                                  |  3/10 -   3.79s/it - ETA 00:27[K
+632s |====================>                             |  4/10 -   3.68s/it - ETA 00:23[K
+636s |=========================>                        |  5/10 -   3.62s/it - ETA 00:18[K
+639s |==============================>                   |  6/10 -   3.65s/it - ETA 00:15[K
+643s |===================================>              |  7/10 -   3.66s/it - ETA 00:11[K
+647s |========================================>         |  8/10 -   3.76s/it - ETA 00:07[K
+650s |=============================================>    |  9/10 -   3.65s/it - ETA 00:03[K
+650s |==================================================| 10/10 -   3.64s/it[K
+650s [I] vae_encode completed in 37.36 s --- executor.cpp:22
+665s [I] encode_prompt completed in 15.18 s --- executor.cpp:22
+666s [I] running in FLOW mode --- denoising_parameterization.cpp:67
+666s [I] get_sigmas with discrete scheduler --- denoiser.hpp:1138
+666s [I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+928s 
+1189s |============>                                     | 1/4 - 262.39s/it - ETA 13:07[K
+1451s |=========================>                        | 2/4 - 261.24s/it - ETA 08:43[K
+1717s |=====================================>            | 3/4 - 262.00s/it - ETA 04:21[K
+1717s |==================================================| 4/4 - 266.06s/it[K
+1717s [I] sample completed in 1051.72 s --- executor.cpp:22
+2199s 
+2682s |=====>                                            |  1/10 - 481.69s/it - ETA 1:12:15[K
+3170s |==========>                                       |  2/10 - 482.77s/it - ETA 1:04:17[K
+3666s |===============>                                  |  3/10 - 487.96s/it - ETA 56:28[K
+4154s |====================>                             |  4/10 - 496.35s/it - ETA 48:43[K
+4640s |=========================>                        |  5/10 - 487.07s/it - ETA 40:35[K
+5124s |==============================>                   |  6/10 - 486.42s/it - ETA 32:28[K
+5606s |===================================>              |  7/10 - 483.95s/it - ETA 24:19[K
+6089s |========================================>         |  8/10 - 482.10s/it - ETA 16:12[K
+6571s |=============================================>    |  9/10 - 482.66s/it - ETA 08:05[K
+6571s |==================================================| 10/10 - 482.52s/it[K
+6571s [I] vae_decode completed in 4853.78 s --- executor.cpp:22
+6572s [I] DGL execution completed in 5959.01 s --- executor.cpp:22
+6572s [I] save result video to 'erg/genuss.avi' --- main.cpp:544
+Szene fertig 6572s
