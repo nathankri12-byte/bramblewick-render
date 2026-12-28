@@ -7,7 +7,7 @@ python menschen/lade.py unsloth/Qwen3-4B-Instruct-2507-GGUF 'q4_k_m' m/qwen.gguf
 python menschen/lade.py Comfy-Org/z_image_turbo 'vae/ae' m/ae.safetensors
 echo "geladen $(( $(date +%s)-t0 ))s"
 $SD -M img_gen --diffusion-model m/zimage.gguf --llm m/qwen.gguf --vae m/ae.safetensors -p "$BILD" --cfg-scale 1 --steps 8 -W $W -H $H -s $S -t $T -o erg/$N.png 2>&1 | tr '\r' '\n' | grep -v '|=' | tail -25
-echo "Bild fertig $(( $(date +%s)-t0 ))s"; rm -rf m ~/.cache/huggingface
+echo "Bild fertig $(( $(date +%s)-t0 ))s"; rm -rf m ~/.cache/huggingface; [ -s erg/$N.png ] || exit 1; menschen/ablegen.sh $N
 python menschen/lade.py hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF 'Turbo.*q5_k_m,q5_k_m' m/wan.gguf
 python menschen/lade.py city96/umt5-xxl-encoder-gguf 'q5_k_m,q4_k_m' m/umt5.gguf
 python menschen/lade.py Comfy-Org/Wan_2.2_ComfyUI_Repackaged 'vae/wan2.2_vae' m/vae.safetensors

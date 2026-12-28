@@ -2,7 +2,7 @@
 import sys, re, os, shutil
 from huggingface_hub import HfApi, hf_hub_download
 repo, muster, ziel = sys.argv[1:4]
-dateien = HfApi().list_repo_files(repo)
+dateien = [d for d in HfApi().list_repo_files(repo) if d.endswith(('.gguf', '.safetensors'))]
 for m in muster.split(","):
     t = [d for d in dateien if re.search(m, d, re.I)]
     if t:
