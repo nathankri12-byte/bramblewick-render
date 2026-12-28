@@ -6,6 +6,7 @@ on:
       film: { description: "Name der Datei in menschen/filme (ohne .json)", required: true, default: pizzeria-roma }
   push:
     branches: [film]
+    paths: ["menschen/filme/*.json"]
 permissions:
   contents: write
 concurrency:

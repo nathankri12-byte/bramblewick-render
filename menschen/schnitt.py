@@ -22,9 +22,11 @@ for i, s in enumerate(plan["szenen"]): start.append(0.0 if i == 0 else max(start
 start = [round(t * FPS) / FPS for t in start]; grenzen = start + [round(ende * FPS) / FPS]
 teile = []
 for i, s in enumerate(plan["szenen"]):
-    d = grenzen[i + 1] - grenzen[i]; q = os.path.join(clips, s["name"] + ".mp4"); l = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", q])); voll = d / l > 1.95
+    d = grenzen[i + 1] - grenzen[i]; q = os.path.join(clips, s["name"] + ".mp4"); z = f"teil{i}.mp4"
+    if s.get("bis"): lauf("-i", q, "-t", s["bis"], "-an", "-c:v", "libx264", "-crf", 12, f"kurz{i}.mp4"); q = f"kurz{i}.mp4"  # fehlerhaftes Ende weglassen
+    l = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", q])); voll = d / l > 1.95
     if voll: lauf("-i", q, "-filter_complex", "[0:v]split[a][b];[b]reverse,trim=start_frame=1,setpts=PTS-STARTPTS[r];[a][r]concat=n=2:v=1[v]", "-map", "[v]", "-c:v", "libx264", "-crf", 12, f"hin{i}.mp4"); q = f"hin{i}.mp4"; l = l * 2  # vor und zurück statt Standbild
-    dehn = max(1.0, min(1.9, d / l * 1.01)); z = f"teil{i}.mp4"; bilder = round(d * FPS)
+    dehn = max(1.0, min(2.4, d / l * 1.01)); z = f"teil{i}.mp4"; bilder = round(d * FPS)
     zoom = 1.0 + 0.045 * d / 4; richt = (i % 2 == 0)
     f = f"setpts={dehn}*PTS," + (f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1," if dehn > 1.05 else f"fps={FPS},") + f"tpad=stop_mode=clone:stop_duration=4,scale={B*2}:{H*2}:force_original_aspect_ratio=increase:flags=lanczos,crop={B*2}:{H*2}," + f"zoompan=z='{'1+' if richt else f'{zoom}-'}{zoom-1}*on/{bilder}':x='iw/2-(iw/zoom/2)':y='ih*0.45-(ih/zoom*0.45)':d=1:s={B}x{H}:fps={FPS},unsharp=5:5:0.5,eq=contrast=1.04:saturation=1.06,noise=alls=4:allf=t,trim=end_frame={bilder},setpts=PTS-STARTPTS,format=yuv420p"
     lauf("-i", q, "-vf", f, "-an", "-c:v", "libx264", "-preset", "fast", "-crf", 15, z); teile.append(z); print(s["name"], round(d, 2), "s, gedehnt x", round(dehn, 2), flush=True)
@@ -66,7 +68,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: U,Poppins,88,&H00FFFFFF,&H00FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,-1,0,1,3,4,2,70,70,400,1
 Style: N,Poppins,132,&H00FFFFFF,&H00FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,-2,0,1,0,3,5,80,80,0,1
 Style: K,Poppins,62,&H00FFFFFF,&H00FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,0,0,1,0,2,5,80,80,0,1
-Style: H,Poppins,30,&H50FFFFFF,&H50FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,0,0,1,0,1,3,40,40,40,1
+Style: H,Poppins,36,&H50FFFFFF,&H50FFFFFF,&H30000000,&H60000000,-1,0,0,0,100,100,0,0,1,0,1,3,40,40,40,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

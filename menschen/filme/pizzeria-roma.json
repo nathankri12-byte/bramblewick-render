@@ -31,21 +31,24 @@
       "text": "und genau so, wie du sie magst.",
       "seed": 22,
       "bild": "Candid close-up photograph of a man in his sixties with grey hair and glasses sitting in a cosy Italian restaurant, biting into a slice of pizza with eyes closed in delight, warm evening light, realistic skin texture and wrinkles, 50mm f/1.8, shallow depth of field, vertical composition",
-      "bewegung": "He takes a bite of the pizza slice, chews slowly, smiles with closed eyes and nods, slow push in, realistic natural motion"
+      "bewegung": "He takes a bite of the pizza slice, chews slowly, smiles with closed eyes and nods, slow push in, realistic natural motion",
+      "bis": 0.7
     },
     {
       "name": "gaeste",
       "text": "Bring deine Freunde mit, deine Familie,",
       "bild": "",
       "bewegung": "The friends laugh and talk, the woman laughs heartily, hands pull the pizza slices away and cheese stretches, warm light, slow push in, realistic natural motion",
-      "seed": 17
+      "seed": 17,
+      "bis": 1.7
     },
     {
       "name": "paar",
       "text": "oder gönn dir einfach selbst was Gutes.",
       "seed": 23,
       "bild": "Candid photograph of a woman in her thirties sitting alone by the window of a small Italian restaurant in the evening, a pizza and a glass of water in front of her, she looks relaxed and happy, soft window light and warm lamps, reflections in the glass, realistic skin texture, 50mm f/1.8, film look, vertical composition",
-      "bewegung": "She lifts a slice of pizza, smiles and looks out of the window, lights of passing cars in the reflections, slow camera slide, realistic natural motion"
+      "bewegung": "She lifts a slice of pizza, smiles and looks out of the window, lights of passing cars in the reflections, slow camera slide, realistic natural motion",
+      "bis": 0.7
     },
     {
       "name": "inhaberin",
