@@ -1,0 +1,43 @@
+Model name:                              Intel(R) Xeon(R) 6975P-C
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+city96/umt5-xxl-encoder-gguf umt5-xxl-encoder-Q4_K_M.gguf 3.66 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Comfy-Org/Wan_2.2_ComfyUI_Repackaged split_files/vae/wan2.2_vae.safetensors 1.41 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF Wan2_2-TI2V-5B-Turbo-Q4_0.gguf 3.03 GB
+44s [W] --vae-conv-direct is deprecated; use --conv-direct auto,vae=on instead. --- common.cpp:702
+44s [I] Detected model family: Wan 2.2 TI2V (w.gguf) --- generation.cpp:141
+44s [I] Wan2.2-TI2V-5B --- wan.hpp:963
+44s [I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:74
+44s [I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+44s [I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+44s [I] Diffusion model weights: 2892.18 MiB --- model_runtime.cpp:513
+44s [I] Conditioner model weights: 3479.75 MiB --- model_runtime.cpp:513
+44s [I] using VAE for encoding / decoding --- component_builders.cpp:187
+44s [I] VAE weights: 1344.24 MiB --- model_runtime.cpp:513
+44s [I] loading 82/196 tensors from /home/runner/.cache/huggingface/hub/blobs/53/53b5f2941a82a2494fd4315151050f9022eefcea4bcc51e0e15b99079f92947f --- model_loader.cpp:1329
+44s 
+50s 
+55s |=====>                                            |  1/10 -   5.76s/it - ETA 00:51[K
+60s |==========>                                       |  2/10 -   5.31s/it - ETA 00:44[K
+65s |===============>                                  |  3/10 -   4.66s/it - ETA 00:36[K
+69s |====================>                             |  4/10 -   4.68s/it - ETA 00:30[K
+74s |=========================>                        |  5/10 -   4.68s/it - ETA 00:25[K
+79s |==============================>                   |  6/10 -   4.67s/it - ETA 00:19[K
+83s |===================================>              |  7/10 -   4.72s/it - ETA 00:14[K
+88s |========================================>         |  8/10 -   4.68s/it - ETA 00:09[K
+93s |=============================================>    |  9/10 -   4.70s/it - ETA 00:04[K
+93s |==================================================| 10/10 -   4.69s/it[K
+93s [I] vae_encode completed in 48.57 s --- executor.cpp:22
+116s [I] encode_prompt completed in 23.33 s --- executor.cpp:22
+116s [I] running in FLOW mode --- denoising_parameterization.cpp:67
+116s [I] get_sigmas with discrete scheduler --- denoiser.hpp:1138
+116s [I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+392s 
+669s |============>                                     | 1/4 - 276.32s/it - ETA 13:48[K
+945s |=========================>                        | 2/4 - 276.13s/it - ETA 09:12[K
+1220s |=====================================>            | 3/4 - 276.18s/it - ETA 04:36[K
+1220s |==================================================| 4/4 - 275.45s/it[K
+1220s [I] sample completed in 1104.11 s --- executor.cpp:22
+1711s 
+2201s |=====>                                            |  1/10 - 491.05s/it - ETA 1:13:39[K
