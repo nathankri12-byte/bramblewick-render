@@ -94,9 +94,12 @@ def baue(a, da=()):
     for i, t in enumerate(teile):
         g = art.get(t["typ"], t["typ"])
         for j in range(n[i]):
-            q = g if pool.get(g) else next((r for r in rest if pool.get(r)), None)
-            if q is None: pool = frisch_pool(); q = g
-            bild, bew = pool[q].pop(0) if g != "ende" or j == n[i] - 1 or not pool.get("kunden") else pool["kunden"].pop(0)
+            w = "kunden" if g == "ende" and j < n[i] - 1 else g  # das Schlussbild gibt es nur einmal, ganz am Ende
+            q = w if pool.get(w) else next((r for r in rest if pool.get(r)), None)
+            if q is None: pool = frisch_pool(); q = w
+            # Genug Vorrat: lieber ein vorhandener Clip aus einer anderen Gruppe, als eine Stunde auf einen einzigen neuen zu warten
+            if len(da) >= 18 and w != "ende": q = next((r for r in [q, *rest, "aussen"] if pool.get(r) and schluessel(fertig(pool[r][0][0]), a) in da), q)
+            bild, bew = pool[q].pop(0)
             # Geräte wie "gimbal" nicht nennen, sonst malt die KI sie ins Bild. Reine Produktbilder bleiben ruhig, sonst erfindet sie Hände dazu
             ruhig = not re.search(r"\{|hand|man\b|woman|people|friends|family|group|couple|person|craftsman|feet|fingers|fork|cutter|ladle|knife|pour|brush|scissors|comb|drill", bild + " " + bew)
             bew += ", still life, everything stays in its place, only what is already visible" if ruhig else ", hands and objects keep their shape"
