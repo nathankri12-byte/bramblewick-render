@@ -1,0 +1,72 @@
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Programm ./sd/sd-cli-512
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+leejet/Z-Image-Turbo-GGUF z_image_turbo-Q4_0.gguf 3.68 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+unsloth/Qwen3-4B-Instruct-2507-GGUF Qwen3-4B-Instruct-2507-Q4_0.gguf 2.38 GB
+Comfy-Org/z_image_turbo split_files/vae/ae.safetensors 0.34 GB
+46s [W] --vae-conv-direct is deprecated; use --conv-direct auto,vae=on instead. --- common.cpp:702
+46s [I] Detected model family: Z-Image (z.gguf) --- generation.cpp:141
+46s [I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:74
+46s [I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+46s [I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+46s [I] Diffusion model weights: 3512.71 MiB --- model_runtime.cpp:513
+46s [I] Conditioner model weights: 2260.03 MiB --- model_runtime.cpp:513
+46s [I] using VAE for encoding / decoding --- component_builders.cpp:187
+46s [I] VAE weights: 160.00 MiB --- model_runtime.cpp:513
+46s [I] loading 386/398 tensors from /home/runner/.cache/huggingface/hub/blobs/aa/aaf2d7f5827dd5d918cc73fefac1d96c704f6b6cd3d2c36d1e9f5c3ac675d94f --- model_loader.cpp:1329
+46s 
+53s [I] encode_prompt completed in 6.77 s --- executor.cpp:22
+53s [I] running in FLOW mode --- denoising_parameterization.cpp:67
+53s [I] get_sigmas with discrete scheduler --- denoiser.hpp:1138
+53s [I] sampling started: method=euler, steps=5 --- sampling.cpp:59
+216s 
+376s |==========>                                       | 1/5 - 162.12s/it - ETA 10:48[K
+537s |====================>                             | 2/5 - 160.91s/it - ETA 08:04[K
+698s |==============================>                   | 3/5 - 160.50s/it - ETA 05:22[K
+859s |========================================>         | 4/5 - 160.69s/it - ETA 02:41[K
+859s |==================================================| 5/5 - 161.33s/it[K
+859s [I] sample completed in 805.57 s --- executor.cpp:22
+902s [I] vae_decode completed in 43.07 s --- executor.cpp:22
+902s [I] DGL execution completed in 856.11 s --- executor.cpp:22
+902s [I] save result image 0 to 'erg/b20.png' (success) --- main.cpp:494
+902s [I] 1/1 images saved --- main.cpp:570
+Foto hochgerechnet (832, 1440, 3)
+Foto fertig 924s
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Programm ./sd/sd-cli-512
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+city96/umt5-xxl-encoder-gguf umt5-xxl-encoder-Q4_K_M.gguf 3.66 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Comfy-Org/Wan_2.2_ComfyUI_Repackaged split_files/vae/wan2.2_vae.safetensors 1.41 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF Wan2_2-TI2V-5B-Turbo-Q4_0.gguf 3.03 GB
+44s [W] --vae-conv-direct is deprecated; use --conv-direct auto,vae=on instead. --- common.cpp:702
+44s [I] Detected model family: Wan 2.2 TI2V (w.gguf) --- generation.cpp:141
+44s [I] Wan2.2-TI2V-5B --- wan.hpp:963
+44s [I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:74
+44s [I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+44s [I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+44s [I] Diffusion model weights: 2892.18 MiB --- model_runtime.cpp:513
+44s [I] Conditioner model weights: 3479.75 MiB --- model_runtime.cpp:513
+44s [I] VAE weights: 21.79 MiB --- model_runtime.cpp:513
+44s [I] loading 64/128 tensors from /home/runner/work/bramblewick-render/bramblewick-render/m/t.safetensors --- model_loader.cpp:1329
+44s 
+47s [I] vae_encode completed in 2.38 s --- executor.cpp:22
+58s [I] encode_prompt completed in 11.55 s --- executor.cpp:22
+58s [I] running in FLOW mode --- denoising_parameterization.cpp:67
+58s [I] get_sigmas with discrete scheduler --- denoiser.hpp:1138
+59s [I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+434s 
+806s |============>                                     | 1/4 - 375.15s/it - ETA 18:45[K
+1179s |=========================>                        | 2/4 - 372.44s/it - ETA 12:27[K
+1551s |=====================================>            | 3/4 - 372.43s/it - ETA 06:13[K
+1551s |==================================================| 4/4 - 372.93s/it[K
+1551s [I] sample completed in 1492.98 s --- executor.cpp:22
+1578s [I] vae_decode completed in 26.67 s --- executor.cpp:22
+1578s [I] DGL execution completed in 1534.49 s --- executor.cpp:22
+1579s [I] save result video to 'erg/c20.avi' --- main.cpp:544
+Bewegung fertig 1579s
+Pünktchen je Bild 27896 -> 8467
+fein 33 Bilder 257 s
+alles fertig 1837s
