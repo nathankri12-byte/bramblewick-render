@@ -94,7 +94,7 @@ def baue(a):
             bild, bew = pool[q].pop(0) if g != "ende" or j == n[i] - 1 or not pool.get("kunden") else pool["kunden"].pop(0)
             liste.append(dict(nr=len(liste), teil=i, seed=grund + len(liste), bild=f"{bild.format(**werte)}. {stil[0]}, no text, no watermark", bewegung=f"{bew}, {stil[1]}, natural smooth motion, clean air, stable lighting, sharp"))
     zeichen = sum(len(t["text"]) for t in teile); sek = (zeichen / 14.2 + 1.2) / len(liste) * 1.08; bilder = min(33, max(21, 4 * round(sek * 24 / 4) + 1))
-    B_, H_ = (544, 960) if a["format"] == "9:16" else (960, 544)
+    B_, H_ = (480, 832) if a["format"] == "9:16" else (832, 480)
     return dict(id=a["id"], name=a["name"], ort=a["ort"], kontakt=a["kontakt"], farbe=a.get("farbe", "#FFFFFF"), stimme=a.get("stimme", "frau"), musik=a.get("musik", "warm"), format=a["format"], grade=stil[2], teile=[t["text"].strip() for t in teile], breite=B_, hoehe=H_, bilder=bilder, einstellungen=liste)
 def pruefe(a):
     assert re.fullmatch(r"[a-z0-9]{6,16}", a["id"]) and a["branche"] in B and a["stil"] in STILE and a["format"] in ("9:16", "16:9") and a.get("stimme", "frau") in ("frau", "frau-ruhig", "mann", "mann-tief") and a.get("musik", "warm") in ("warm", "schwung", "ohne") and 2 <= len(a["szenen"]) <= 10
