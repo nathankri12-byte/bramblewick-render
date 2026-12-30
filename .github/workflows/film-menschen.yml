@@ -1,0 +1,107 @@
+name: KNUX-Film
+# Auftrag aus dem Nova AI Studio (GitHub-Issue "KNUX-Film ...") -> fertiger Film.
+# Der Film wird in bis zu 20 kurze Einstellungen zerlegt, jede rechnet auf einem eigenen Rechner.
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  plan:
+    # Nur Aufträge des Besitzers, sonst könnte jeder Fremde Rechner starten
+    if: startsWith(github.event.issue.title, 'KNUX-Film') && github.event.issue.author_association == 'OWNER'
+    runs-on: ubuntu-latest
+    outputs: { nummern: "${{ steps.p.outputs.nummern }}", id: "${{ steps.p.outputs.id }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: { TEXT: "${{ github.event.issue.body }}" }
+        run: |
+          python3 - <<'PY'
+          import os, re, json
+          t = os.environ["TEXT"]
+          a = json.loads(re.search(r"```json\s*(\{.*\})\s*```", t, re.S).group(1))
+          json.dump(a, open("auftrag.json", "w"), ensure_ascii=False)
+          PY
+          python3 menschen/drehbuch.py auftrag.json plan.json
+          python3 -c "import json;p=json.load(open('plan.json'));n=len(p['einstellungen']);print('nummern='+json.dumps(list(range(n))));print('id='+p['id'])" >> $GITHUB_OUTPUT
+          chmod +x menschen/*.sh; ID=$(python3 -c "import json;print(json.load(open('plan.json'))['id'])"); N=$(python3 -c "import json;print(len(json.load(open('plan.json'))['einstellungen']))"); menschen/ablegen.sh kf-$ID-plan$N plan.json
+      - uses: actions/upload-artifact@v4
+        with: { name: plan, path: plan.json }
+      - uses: actions/cache@v4
+        id: c
+        with: { path: sd, key: sdcpp-2 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 --recursive --shallow-submodules https://github.com/leejet/stable-diffusion.cpp q
+          O="-DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DSD_WEBP=OFF -DSD_WEBM=OFF -DBUILD_SHARED_LIBS=OFF"; mkdir -p sd
+          cmake -S q -B b $O >/dev/null && cmake --build b -j4 --target sd-cli 2>&1 | tail -1; cp b/bin/sd-cli sd/
+          # Zweite Fassung für neuere Prozessoren, rund 12 % schneller
+          cmake -S q -B c $O -DGGML_AVX512=ON -DGGML_AVX512_VBMI=ON -DGGML_AVX512_VNNI=ON >/dev/null && cmake --build c -j4 --target sd-cli 2>&1 | tail -1; cp c/bin/sd-cli sd/sd-cli-512 || true
+      - uses: actions/upload-artifact@v4
+        with: { name: sd, path: sd }
+  stimme:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: plan }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          mkdir -p erg; sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg sox libsndfile1 >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts openai-whisper soundfile
+          python menschen/stimme.py plan.json 2>&1 | grep -v '%|' | tee erg/stimme.log
+          test -s erg/stimme.wav
+      - uses: actions/upload-artifact@v4
+        with: { name: erg-stimme, path: erg }
+  clip:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: { nr: "${{ fromJson(needs.plan.outputs.nummern) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: plan }
+      - uses: actions/download-artifact@v4
+        with: { name: sd, path: sd }
+      - shell: bash
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc; sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q huggingface_hub opencv-python-headless spandrel torch torchvision --extra-index-url https://download.pytorch.org/whl/cpu; chmod +x sd/* menschen/*.sh; mkdir -p erg; set -o pipefail
+          N=$(printf %02d ${{ matrix.nr }}); menschen/clip.sh plan.json ${{ matrix.nr }} 2>&1 | tee erg/c$N.log
+          menschen/ablegen.sh kf-${{ needs.plan.outputs.id }}-c$N erg/c$N.mp4 erg/b$N.png erg/c$N.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "erg-${{ matrix.nr }}", path: erg }
+  schnitt:
+    needs: [plan, clip, stimme]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    env: { ID: "${{ needs.plan.outputs.id }}", NUMMER: "${{ github.event.issue.number }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: plan }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "erg-*", path: erg, merge-multiple: true }
+      - id: s
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy scipy; chmod +x menschen/*.sh
+          python menschen/schnitt.py plan.json erg erg/stimme.wav erg/worte.json film.mp4
+          menschen/ablegen.sh kf-$ID-film film.mp4 plan.json
+          python3 -c "import json;[print(e['nr']) for e in json.load(open('plan.json'))['einstellungen']]" | while read n; do git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" --delete kf-$ID-c$(printf %02d $n) 2>/dev/null || true; done
+          [ -z "$NUMMER" ] || gh issue close "$NUMMER" -c "Fertig: https://github.com/${GITHUB_REPOSITORY}/blob/kf-$ID-film/film.mp4"
+      - if: failure()
+        run: |
+          chmod +x menschen/*.sh; menschen/ablegen.sh kf-$ID-fehler plan.json
+          [ -z "$NUMMER" ] || gh issue close "$NUMMER" -r "not planned" -c "Der Film ist nicht fertig geworden: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
