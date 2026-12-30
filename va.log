@@ -1,0 +1,36 @@
+Model name:                              AMD EPYC 9V45 96-Core Processor
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+city96/umt5-xxl-encoder-gguf umt5-xxl-encoder-Q4_K_M.gguf 3.66 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Comfy-Org/Wan_2.2_ComfyUI_Repackaged split_files/vae/wan2.2_vae.safetensors 1.41 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+hum-ma/Wan2.2-TI2V-5B-Turbo-GGUF Wan2_2-TI2V-5B-Turbo-Q4_0.gguf 3.03 GB
+53s [W] --vae-conv-direct is deprecated; use --conv-direct auto,vae=on instead. --- common.cpp:702
+53s [I] Detected model family: Wan 2.2 TI2V (w.gguf) --- generation.cpp:141
+53s [I] Wan2.2-TI2V-5B --- wan.hpp:963
+53s [I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:74
+53s [I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+53s [I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+53s [I] Diffusion model weights: 2892.18 MiB --- model_runtime.cpp:513
+54s [I] Conditioner model weights: 3479.75 MiB --- model_runtime.cpp:513
+54s [I] VAE weights: 21.79 MiB --- model_runtime.cpp:513
+54s [I] loading 64/128 tensors from /home/runner/work/bramblewick-render/bramblewick-render/m/t.safetensors --- model_loader.cpp:1329
+54s 
+56s [I] vae_encode completed in 2.43 s --- executor.cpp:22
+71s [I] encode_prompt completed in 15.22 s --- executor.cpp:22
+71s [I] running in FLOW mode --- denoising_parameterization.cpp:67
+71s [I] get_sigmas with discrete scheduler --- denoiser.hpp:1138
+71s [I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+339s 
+608s |============>                                     | 1/4 - 267.99s/it - ETA 13:23[K
+884s |=========================>                        | 2/4 - 268.61s/it - ETA 08:56[K
+1165s |=====================================>            | 3/4 - 275.93s/it - ETA 04:30[K
+1165s |==================================================| 4/4 - 281.00s/it[K
+1165s [I] sample completed in 1093.56 s --- executor.cpp:22
+1189s [I] vae_decode completed in 23.73 s --- executor.cpp:22
+1189s [I] DGL execution completed in 1135.78 s --- executor.cpp:22
+1189s [I] save result video to 'erg/va.avi' --- main.cpp:544
+clip 1189s
+Pünktchen je Bild 24395 -> 1738
+fein 25 Bilder 170 s
+alles 1360s
