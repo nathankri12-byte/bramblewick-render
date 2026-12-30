@@ -1,0 +1,22 @@
+Model name:                              Intel(R) Xeon(R) 6975P-C
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+leejet/Z-Image-Turbo-GGUF z_image_turbo-Q4_0.gguf 3.68 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+unsloth/Qwen3-4B-Instruct-2507-GGUF Qwen3-4B-Instruct-2507-Q4_0.gguf 2.38 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Comfy-Org/z_image_turbo split_files/vae/ae.safetensors 0.34 GB
+296s 
+551s |======>                                           | 1/8 - 255.27s/it - ETA 29:46[K
+806s |============>                                     | 2/8 - 254.70s/it - ETA 25:29[K
+1060s |==================>                               | 3/8 - 254.59s/it - ETA 21:14[K
+1315s |=========================>                        | 4/8 - 254.71s/it - ETA 16:59[K
+1570s |===============================>                  | 5/8 - 254.70s/it - ETA 12:44[K
+1825s |=====================================>            | 6/8 - 254.74s/it - ETA 08:29[K
+2080s |===========================================>      | 7/8 - 255.01s/it - ETA 04:14[K
+2080s |==================================================| 8/8 - 255.07s/it[K
+2080s [I] sample completed in 2038.78 s --- executor.cpp:22
+2154s [I] vae_decode completed in 73.59 s --- executor.cpp:22
+2154s [I] DGL execution completed in 2118.73 s --- executor.cpp:22
+2154s [I] save result image 0 to 'erg/ve-8.png' (success) --- main.cpp:494
+2154s [I] 1/1 images saved --- main.cpp:570
+bild 8 fertig 2154s
