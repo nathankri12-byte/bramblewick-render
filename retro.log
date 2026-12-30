@@ -1,0 +1,35 @@
+Model name:                              AMD EPYC 7763 64-Core Processor
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+leejet/Z-Image-Turbo-GGUF z_image_turbo-Q4_0.gguf 3.68 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+unsloth/Qwen3-4B-Instruct-2507-GGUF Qwen3-4B-Instruct-2507-Q4_0.gguf 2.38 GB
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Comfy-Org/z_image_turbo split_files/vae/ae.safetensors 0.34 GB
+22s [W] --vae-conv-direct is deprecated; use --conv-direct auto,vae=on instead. --- common.cpp:702
+22s [I] Detected model family: Z-Image (z.gguf) --- generation.cpp:141
+22s [I] flash attention auto: CPU -> on (CPU) --- flash_attn.cpp:74
+22s [I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+22s [I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:95
+22s [I] Diffusion model weights: 3512.71 MiB --- model_runtime.cpp:513
+22s [I] Conditioner model weights: 2260.03 MiB --- model_runtime.cpp:513
+22s [I] using VAE for encoding / decoding --- component_builders.cpp:187
+22s [I] VAE weights: 160.00 MiB --- model_runtime.cpp:513
+22s [I] loading 386/398 tensors from /home/runner/.cache/huggingface/hub/blobs/aa/aaf2d7f5827dd5d918cc73fefac1d96c704f6b6cd3d2c36d1e9f5c3ac675d94f --- model_loader.cpp:1329
+23s 
+31s [I] encode_prompt completed in 8.44 s --- executor.cpp:22
+31s [I] running in FLOW mode --- denoising_parameterization.cpp:67
+31s [I] get_sigmas with discrete scheduler --- denoiser.hpp:1138
+31s [I] sampling started: method=euler, steps=5 --- sampling.cpp:59
+242s 
+452s |==========>                                       | 1/5 - 210.82s/it - ETA 14:03[K
+663s |====================>                             | 2/5 - 210.44s/it - ETA 10:31[K
+873s |==============================>                   | 3/5 - 210.18s/it - ETA 07:00[K
+1083s |========================================>         | 4/5 - 210.47s/it - ETA 03:30[K
+1083s |==================================================| 5/5 - 210.39s/it[K
+1083s [I] sample completed in 1052.32 s --- executor.cpp:22
+1133s [I] vae_decode completed in 49.40 s --- executor.cpp:22
+1133s [I] DGL execution completed in 1111.09 s --- executor.cpp:22
+1133s [I] save result image 0 to 'erg/b10.png' (success) --- main.cpp:494
+1133s [I] 1/1 images saved --- main.cpp:570
+Foto hochgerechnet (1472, 832, 3)
+Foto fertig 1160s
