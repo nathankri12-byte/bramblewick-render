@@ -5,18 +5,19 @@ jobs:
   bilder:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { s: [kino, hell, doku, edel, retro, trickfilm] } }
     steps:
       - uses: actions/checkout@v4
       - shell: bash
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          pip install -q huggingface_hub
+          pip install -q huggingface_hub opencv-python-headless spandrel torch torchvision --extra-index-url https://download.pytorch.org/whl/cpu
           git clone -q --depth 1 --recursive --shallow-submodules https://github.com/leejet/stable-diffusion.cpp q
           cmake -S q -B b -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DSD_WEBP=OFF -DSD_WEBM=OFF -DBUILD_SHARED_LIBS=OFF >/dev/null
           cmake --build b -j4 --target sd-cli 2>&1 | tail -2; mkdir -p sd erg; cp b/bin/sd-cli sd/; chmod +x menschen/*.sh
-          for s in kino hell doku edel retro trickfilm; do
+          for s in ${{ matrix.s }}; do
             python3 -c "import json;a=json.load(open('menschen/auftraege/probe.json'));a['stil']='$s';a['branche']='cafe' if 'cafe' in open('menschen/drehbuch.py').read() else a['branche'];json.dump(a,open('a.json','w'))"
             python3 menschen/drehbuch.py a.json plan.json
             NR=$(python3 -c "import json;e=json.load(open('plan.json'))['einstellungen'];print(next((i for i,x in enumerate(e) if 'smil' in x['bild'].lower()),3))")
-            NUR_BILD=1 menschen/clip.sh plan.json $NR 2>&1 | tail -2; mv erg/b*.png $s.png; menschen/ablegen.sh f-stile *.png
+            FOTOMASS="832 1472" NUR_BILD=1 menschen/clip.sh plan.json $NR 2>&1 | tee erg/$s.log; mv erg/b*.png $s.png; menschen/ablegen.sh f-st-$s $s.png erg/$s.log
           done
