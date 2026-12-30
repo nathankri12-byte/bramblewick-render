@@ -1,6 +1,6 @@
 """Auftrag (Formular der Website) -> Einstellungsliste. Jede Einstellung rechnet später auf einem eigenen Rechner.
-python drehbuch.py auftrag.json plan.json"""
-import json, sys, re, hashlib
+python drehbuch.py auftrag.json plan.json [da.json]   (da.json: Schlüssel der Clips, die schon im Vorrat liegen)"""
+import json, sys, re, hashlib, random
 STILE = {  # Bildstil, Bewegung, Farbkorrektur (ffmpeg)
  "kino": ("cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail", "the view drifts slowly, cinematic", "eq=contrast=1.05:saturation=1.06"),
  "hell": ("bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail", "the view drifts very slowly and smoothly", "eq=contrast=1.02:saturation=1.05:gamma=1.04"),
@@ -78,30 +78,36 @@ B = {
  kunden=L("{k4} leaving {ort} with a paper bag, happy|she walks out and smiles\n{k1} unwrapping a gift at home, delighted|she opens the paper and laughs\n{k2} giving a wrapped gift to a woman|she takes it and smiles\nfriends browsing together in {ort}, laughing|they laugh and point"),
  ende=L("{wer} standing in the open doorway of {ort}, friendly smile into the camera|she smiles warmly and nods"))),
 }
-def baue(a):
+def schluessel(bild, a): return hashlib.sha1(f"{bild}|{a['format']}".encode()).hexdigest()[:12]
+def baue(a, da=()):
     b = B[a["branche"]]; stil = STILE[a["stil"]]; k = [x.strip() for x in KUNDEN.split("|")]; werte = dict(wer=b["wer"], zwei=b["zwei"], ort=b["ort"], k1=k[0], k2=k[1], k3=k[2], k4=k[3])
-    teile = [t for t in a["szenen"] if t["text"].strip()]; anzahl = max(8, min(18, int(a.get("anzahl", 18)))); pool = {n: list(l) for n, l in b["szenen"].items()}
+    teile = [t for t in a["szenen"] if t["text"].strip()]; anzahl = max(8, min(18, int(a.get("anzahl", 18)))); grund = int(hashlib.sha1((a["name"] + a["id"]).encode()).hexdigest()[:6], 16); da = set(da)
+    fertig = lambda bild: f"{bild.format(**werte)}. {stil[0]}, no text, no watermark"
+    # Reihenfolge je Auftrag mischen, damit nicht jeder Film gleich aussieht. Was schon im Vorrat liegt, kommt zuerst dran
+    def frisch_pool(): return {n: sorted(random.Random(f"{grund}{n}").sample(l, len(l)), key=lambda x: schluessel(fertig(x[0]), a) not in da) for n, l in b["szenen"].items()}
+    pool = frisch_pool()
     def gew(t): return len(t["text"]) + 6
     s = sum(map(gew, teile)); n = [max(1, round(gew(t) / s * anzahl)) for t in teile]
     while sum(n) > anzahl: n[n.index(max(n))] -= 1
     while sum(n) < anzahl: n[max(range(len(n)), key=lambda i: gew(teile[i]) / n[i])] += 1
-    art = {"team": "vorteile", "standort": "aussen"}; rest = ["produkt", "innen", "vorteile", "kunden", "frage"]; liste = []; grund = int(hashlib.sha1((a["name"] + a["id"]).encode()).hexdigest()[:6], 16)
+    art = {"team": "vorteile", "standort": "aussen"}; rest = ["produkt", "innen", "vorteile", "kunden", "frage"]; liste = []
     for i, t in enumerate(teile):
         g = art.get(t["typ"], t["typ"])
         for j in range(n[i]):
             q = g if pool.get(g) else next((r for r in rest if pool.get(r)), None)
-            if q is None: pool = {x: list(l) for x, l in b["szenen"].items()}; q = g
+            if q is None: pool = frisch_pool(); q = g
             bild, bew = pool[q].pop(0) if g != "ende" or j == n[i] - 1 or not pool.get("kunden") else pool["kunden"].pop(0)
             # Geräte wie "gimbal" nicht nennen, sonst malt die KI sie ins Bild. Reine Produktbilder bleiben ruhig, sonst erfindet sie Hände dazu
             ruhig = not re.search(r"\{|hand|man\b|woman|people|friends|family|group|couple|person|craftsman|feet|fingers|fork|cutter|ladle|knife|pour|brush|scissors|comb|drill", bild + " " + bew)
             bew += ", still life, everything stays in its place, only what is already visible" if ruhig else ", hands and objects keep their shape"
-            liste.append(dict(nr=len(liste), teil=i, seed=grund + len(liste), bild=f"{bild.format(**werte)}. {stil[0]}, no text, no watermark", bewegung=f"{bew}, {stil[1]}, natural smooth motion, clean air, stable lighting, sharp"))
+            liste.append(dict(nr=len(liste), teil=i, seed=grund + len(liste), bild=fertig(bild), schluessel=schluessel(fertig(bild), a), vorrat=schluessel(fertig(bild), a) in da, bewegung=f"{bew}, {stil[1]}, natural smooth motion, clean air, stable lighting, sharp"))
     zeichen = sum(len(t["text"]) for t in teile); sek = (zeichen / 14.2 + 1.2) / len(liste) * 1.08; bilder = min(33, max(21, 4 * round(sek * 24 / 4) + 1))
     B_, H_ = (480, 832) if a["format"] == "9:16" else (832, 480)
-    return dict(id=a["id"], name=a["name"], ort=a["ort"], kontakt=a["kontakt"], farbe=a.get("farbe", "#FFFFFF"), stimme=a.get("stimme", "frau"), musik=a.get("musik", "warm"), format=a["format"], grade=stil[2], teile=[t["text"].strip() for t in teile], breite=B_, hoehe=H_, bilder=bilder, einstellungen=liste)
+    if not a.get("frisch"): bilder = 33  # Vorratsclips sollen für jede Textlänge reichen
+    return dict(id=a["id"], branche=a["branche"], stil=a["stil"], frisch=bool(a.get("frisch")), name=a["name"], ort=a["ort"], kontakt=a["kontakt"], farbe=a.get("farbe", "#FFFFFF"), stimme=a.get("stimme", "frau"), musik=a.get("musik", "warm"), format=a["format"], grade=stil[2], teile=[t["text"].strip() for t in teile], breite=B_, hoehe=H_, bilder=bilder, einstellungen=liste)
 def pruefe(a):
     assert re.fullmatch(r"[a-z0-9]{6,16}", a["id"]) and a["branche"] in B and a["stil"] in STILE and a["format"] in ("9:16", "16:9") and a.get("stimme", "frau") in ("frau", "frau-ruhig", "mann", "mann-tief") and a.get("musik", "warm") in ("warm", "schwung", "ohne") and 2 <= len(a["szenen"]) <= 10
     for f in ("name", "ort", "kontakt"): a[f] = re.sub(r"[\x00-\x1f{}\\]", "", str(a[f]))[:60]
     a["szenen"] = [dict(typ=t["typ"] if t["typ"] in ("frage", "aussen", "innen", "produkt", "vorteile", "kunden", "standort", "team", "ende") else "produkt", text=re.sub(r"[\x00-\x1f{}\\]", " ", str(t["text"]))[:220]) for t in a["szenen"]]; return a
 if __name__ == "__main__":
-    p = baue(pruefe(json.load(open(sys.argv[1])))); json.dump(p, open(sys.argv[2], "w"), ensure_ascii=False, indent=1); print(len(p["einstellungen"]), "Einstellungen zu je", p["bilder"], "Bildern")
+    p = baue(pruefe(json.load(open(sys.argv[1]))), json.load(open(sys.argv[3])) if len(sys.argv) > 3 else ()); json.dump(p, open(sys.argv[2], "w"), ensure_ascii=False, indent=1); print(len(p["einstellungen"]), "Einstellungen zu je", p["bilder"], "Bildern,", sum(e["vorrat"] for e in p["einstellungen"]), "aus dem Vorrat")

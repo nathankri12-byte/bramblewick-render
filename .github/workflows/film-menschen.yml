@@ -26,16 +26,19 @@ jobs:
           a = json.loads(re.search(r"```json\s*(\{.*\})\s*```", t, re.S).group(1))
           json.dump(a, open("auftrag.json", "w"), ensure_ascii=False)
           PY
-          python3 menschen/drehbuch.py auftrag.json plan.json
-          python3 -c "import json;p=json.load(open('plan.json'));n=len(p['einstellungen']);print('nummern='+json.dumps(list(range(n))));print('id='+p['id'])" >> $GITHUB_OUTPUT
-          chmod +x menschen/*.sh; ID=$(python3 -c "import json;print(json.load(open('plan.json'))['id'])"); N=$(python3 -c "import json;print(len(json.load(open('plan.json'))['einstellungen']))"); menschen/ablegen.sh kf-$ID-plan$N plan.json
+          python3 menschen/vorrat.py liste auftrag.json da.json
+          python3 menschen/drehbuch.py auftrag.json plan.json da.json
+          python3 -c "import json;p=json.load(open('plan.json'));n=[e['nr'] for e in p['einstellungen'] if not e['vorrat']];print('nummern='+json.dumps(n));print('anzahl='+str(len(n)));print('id='+p['id'])" | tee werte.txt >> $GITHUB_OUTPUT
+          chmod +x menschen/*.sh; menschen/ablegen.sh kf-$(sed -n 's/^id=//p' werte.txt)-plan$(sed -n 's/^anzahl=//p' werte.txt) plan.json
       - uses: actions/upload-artifact@v4
         with: { name: plan, path: plan.json }
       # Fertiges Rechenprogramm aus dem Zweig film-programm holen (siehe film-programm.yml), nur im Notfall selbst bauen
-      - run: |
+      - if: steps.p.outputs.nummern != '[]'
+        run: |
           mkdir -p sd; if git fetch -q --depth 1 origin film-programm && git show FETCH_HEAD:sd-cli.gz | gunzip > sd/sd-cli && git show FETCH_HEAD:sd-cli-512.gz | gunzip > sd/sd-cli-512 && [ -s sd/sd-cli ]; then ls -la sd; exit 0; fi
           chmod +x menschen/bauen.sh; menschen/bauen.sh
-      - uses: actions/upload-artifact@v4
+      - if: steps.p.outputs.nummern != '[]'
+        uses: actions/upload-artifact@v4
         with: { name: sd, path: sd }
   stimme:
     needs: plan
@@ -56,6 +59,7 @@ jobs:
         with: { name: erg-stimme, path: erg }
   clip:
     needs: plan
+    if: needs.plan.outputs.nummern != '[]' # nur was noch nicht im Vorrat liegt
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -91,8 +95,10 @@ jobs:
       - id: s
         run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q numpy scipy; chmod +x menschen/*.sh
+          python menschen/vorrat.py hole plan.json erg
           python menschen/schnitt.py plan.json erg erg/stimme.wav erg/worte.json film.mp4
           menschen/ablegen.sh kf-$ID-film film.mp4 plan.json
+          python menschen/vorrat.py lege plan.json erg || echo 'Vorrat nicht ergänzt'
           python3 -c "import json;[print(e['nr']) for e in json.load(open('plan.json'))['einstellungen']]" | while read n; do git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" --delete kf-$ID-c$(printf %02d $n) 2>/dev/null || true; done
           [ -z "$NUMMER" ] || gh issue close "$NUMMER" -c "Fertig: https://github.com/${GITHUB_REPOSITORY}/blob/kf-$ID-film/film.mp4"
       - if: failure()
