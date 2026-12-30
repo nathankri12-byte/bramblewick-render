@@ -1,0 +1,253 @@
+{
+ "id": "mv",
+ "breite": 832,
+ "hoehe": 480,
+ "bilder": 33,
+ "einstellungen": [
+  {
+   "nr": 0,
+   "name": "h_tor",
+   "seed": 4200,
+   "bild": "a colossal riveted steel city gate towering in grey fog, empty wide foreground, eye level, muted colours. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": ""
+  },
+  {
+   "nr": 1,
+   "name": "h_boxen",
+   "seed": 4201,
+   "bild": "a giant wall of old loudspeakers stacked in the ruins of a city, warm yellow light glowing from inside, empty concrete floor in front, eye level. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": ""
+  },
+  {
+   "nr": 2,
+   "name": "h_gasse",
+   "seed": 4202,
+   "bild": "a narrow night alley in a futuristic city, blue moonlight, wet ground with reflections, rooftops visible above, empty foreground. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": ""
+  },
+  {
+   "nr": 3,
+   "name": "h_haus",
+   "seed": 4203,
+   "bild": "a sunny building site of a beautiful wooden timber house in the middle of a city, empty foreground, warm morning light. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": ""
+  },
+  {
+   "nr": 4,
+   "name": "h_pflanze",
+   "seed": 4204,
+   "bild": "a wide cracked asphalt city street at golden sunrise with green plants growing out of the cracks, empty foreground. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": ""
+  },
+  {
+   "nr": 5,
+   "name": "h_gruen",
+   "seed": 4205,
+   "bild": "a wide futuristic city square overgrown with lush green plants and flowers, huge loudspeakers with yellow light, golden sunrise, empty foreground. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": ""
+  },
+  {
+   "nr": 6,
+   "name": "h_dach",
+   "seed": 4206,
+   "bild": "a flat rooftop high above a grey futuristic city, heavy clouds, empty foreground. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": ""
+  },
+  {
+   "nr": 7,
+   "name": "flug",
+   "seed": 4207,
+   "bild": "view from high above a grey futuristic ruined city with tall towers, morning fog, first person flying forward between the towers. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the view flies forward fast between the towers, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 8,
+   "name": "stadt",
+   "seed": 4208,
+   "bild": "wide view over a grey ruined futuristic city in thick morning fog, broken towers. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the view glides slowly forward, fog drifts, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 9,
+   "name": "keim",
+   "seed": 4209,
+   "bild": "macro shot of a tiny bright green seedling in a crack of grey wet asphalt, everything else colourless. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the seedling sways gently, slow push in, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 10,
+   "name": "dach3",
+   "seed": 4210,
+   "bild": "three robots standing side by side on a rooftop edge against a dark stormy sky, each one an original slim humanoid robot, scratched matte grey metal, smooth oval head, two round cold blue glowing eyes, round lamp in the chest. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the robots stand still, their blue eyes glow brighter, clouds move, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 11,
+   "name": "jet",
+   "seed": 4211,
+   "bild": "an original rounded futuristic flying car, dented and rusty, orange and grey, hovering above a grey ruined street. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the flying car lifts off and dust swirls below it, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 12,
+   "name": "alte",
+   "seed": 4212,
+   "bild": "three elderly animated characters in old coats warming their hands at a fire barrel on a grey city street, dignified, soft light. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the fire flickers, they rub their hands, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 13,
+   "name": "muell",
+   "seed": 4213,
+   "bild": "endless fields covered with piles of rubbish under a heavy grey sky, desaturated. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "plastic bags blow across the field, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 14,
+   "name": "vogel",
+   "seed": 4214,
+   "bild": "a bare dead tree with an empty bird nest in front of a dull grey sea and dark clouds, desaturated. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the thin branches sway in the wind, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 15,
+   "name": "koepfe",
+   "seed": 4215,
+   "bild": "a row of identical robots on a foggy street, each one an original slim humanoid robot, scratched matte grey metal, smooth oval head, two round cold blue glowing eyes, round lamp in the chest. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the robots slowly turn their heads towards the viewer, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 16,
+   "name": "boxan",
+   "seed": 4216,
+   "bild": "close-up of a giant wall of old loudspeakers in the dark, warm yellow light bursting from the speaker cones. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the speaker cones vibrate strongly and the yellow light flares up, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 17,
+   "name": "frost",
+   "seed": 4217,
+   "bild": "close-up of the face of an original slim humanoid robot, scratched matte grey metal, smooth oval head, two round cold blue glowing eyes, round lamp in the chest, thin frost on the metal, cold blue light. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "cold vapour drifts, the blue eyes flicker, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 18,
+   "name": "arme",
+   "seed": 4218,
+   "bild": "an original slim humanoid robot, scratched matte grey metal, smooth oval head, two round cold blue glowing eyes, round lamp in the chest, standing in a ruined street, warm yellow light shining onto it from the front, surprised. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the robot slowly lowers its arms and tilts its head, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 19,
+   "name": "fuchs",
+   "seed": 4219,
+   "bild": "an animated red fox standing in a grey ruined street, warm yellow light behind it. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the fox turns its head and its ears twitch, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 20,
+   "name": "menge",
+   "seed": 4220,
+   "bild": "a cheerful crowd of adult animated characters dancing on a city street at night, yellow light, confetti. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "they dance and raise their arms, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 21,
+   "name": "nacht",
+   "seed": 4221,
+   "bild": "a futuristic city at night seen from the street, on every rooftop stands a robot with cold blue glowing eyes, searchlights in the dark blue sky. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "searchlights sweep across the sky, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 22,
+   "name": "globus",
+   "seed": 4222,
+   "bild": "several robots around a glowing blue hologram of a planet in a dark hall, each one an original slim humanoid robot, scratched matte grey metal, smooth oval head, two round cold blue glowing eyes, round lamp in the chest. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the hologram rotates slowly, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 23,
+   "name": "rauch",
+   "seed": 4223,
+   "bild": "an empty night street with closed shutters and drifting smoke, cold blue light, nobody there. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the smoke drifts slowly, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 24,
+   "name": "asphalt",
+   "seed": 4224,
+   "bild": "endless grey asphalt and concrete blocks to the horizon, no plants, gloomy blue evening, seen from above. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the view glides forward over the asphalt, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 25,
+   "name": "holzhaus",
+   "seed": 4225,
+   "bild": "an elderly animated man with a grey beard wrapped in a blanket inside a cosy wooden house, warm lamp light, relieved smile. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "he breathes out and smiles, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 26,
+   "name": "durch",
+   "seed": 4226,
+   "bild": "a strong green plant breaking through cracked grey asphalt in the middle of a city street, golden sunlight. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the leaves unfold and small stones roll aside, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 27,
+   "name": "knie",
+   "seed": 4227,
+   "bild": "an original slim humanoid robot, scratched matte grey metal, smooth oval head, two round cold blue glowing eyes, round lamp in the chest, kneeling in front of a small glowing green plant on a grey street, careful and curious. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the robot carefully reaches out one finger to the plant, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 28,
+   "name": "augen",
+   "seed": 4228,
+   "bild": "extreme close-up of the face of an original slim humanoid robot, scratched matte grey metal, smooth oval head, two round warm yellow glowing eyes, glowing yellow lamp in the chest, amazed, golden light. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the yellow eyes glow brighter, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 29,
+   "name": "dachgelb",
+   "seed": 4229,
+   "bild": "a futuristic city at dawn, on every rooftop stands a robot with warm yellow glowing eyes, golden sky. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the yellow eyes glow brighter, clouds move, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 30,
+   "name": "tanz",
+   "seed": 4230,
+   "bild": "an original slim humanoid robot, scratched matte grey metal, smooth oval head, two round warm yellow glowing eyes, glowing yellow lamp in the chest, dancing happily on a green city street full of plants, golden sunrise. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the robot dances joyfully from side to side, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 31,
+   "name": "tanz2",
+   "seed": 4231,
+   "bild": "three robots dancing together on a city square with flowers, golden light, each one an original slim humanoid robot, scratched matte grey metal, smooth oval head, two round warm yellow glowing eyes, glowing yellow lamp in the chest. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the robots dance in rhythm and raise their arms, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 32,
+   "name": "umarm",
+   "seed": 4232,
+   "bild": "elderly and adult animated characters hugging and laughing together with an original slim humanoid robot, scratched matte grey metal, smooth oval head, two round warm yellow glowing eyes, glowing yellow lamp in the chest on a green street, sunrise. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "they hug and laugh, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 33,
+   "name": "hirsch",
+   "seed": 4233,
+   "bild": "an animated deer standing calmly on a city street overgrown with flowers and green plants, golden sunrise. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the deer lifts its head, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  },
+  {
+   "nr": 34,
+   "name": "gruenstadt",
+   "seed": 4234,
+   "bild": "tall futuristic city buildings covered in lush green plants, waterfalls and flowers, birds in the golden sky. still from a modern 3D animated feature film, stylised world, dramatic volumetric light, detailed textures, cinematic wide composition, clearly animated, no text, no letters, no watermark",
+   "bewegung": "the view rises slowly, birds fly past, animated film motion, smooth, stable lighting, objects keep their shape, sharp"
+  }
+ ]
+}
