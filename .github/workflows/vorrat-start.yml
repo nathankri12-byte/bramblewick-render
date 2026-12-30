@@ -1,0 +1,20 @@
+name: Vorrat aus alten Filmen
+on: { push: { branches: [vorrat-start] } }
+permissions: { contents: write, actions: read }
+jobs:
+  fuellen:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > um.py <<'PY'
+          import json, sys
+          sys.path.insert(0, "menschen"); import drehbuch as D
+          p = json.load(open("roh/plan/plan.json")); p.update(branche=sys.argv[1], stil=sys.argv[2])
+          for e in p["einstellungen"]: e.update(schluessel=D.schluessel(e["bild"], p), vorrat=False)
+          json.dump(p, open("p.json", "w"))
+          PY
+          fuelle() { rm -rf erg roh; mkdir erg; gh run download $1 -D roh; cp roh/erg-*/c*.mp4 erg/; rm -f erg/c$4.mp4; ls erg | wc -l; python3 um.py $2 $3; python3 menschen/vorrat.py lege p.json erg; }
+          fuelle 52788949867 cafe hell 08
+          fuelle 52755242603 pizzeria kino 07
