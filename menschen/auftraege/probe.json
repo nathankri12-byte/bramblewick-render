@@ -1,0 +1,42 @@
+{
+ "id": "probe2026a",
+ "name": "Pizzeria Roma",
+ "ort": "Köln",
+ "kontakt": "pizzeria-roma.example",
+ "farbe": "#D8432F",
+ "branche": "pizzeria",
+ "stil": "kino",
+ "format": "9:16",
+ "stimme": "frau",
+ "musik": "warm",
+ "szenen": [
+  {
+   "typ": "frage",
+   "text": "Hunger auf richtig gute Pizza?"
+  },
+  {
+   "typ": "aussen",
+   "text": "Willkommen bei Pizzeria Roma in Köln!"
+  },
+  {
+   "typ": "innen",
+   "text": "Hier wird jede Pizza mit Liebe gemacht."
+  },
+  {
+   "typ": "produkt",
+   "text": "Heiß, knusprig und genau so, wie du sie magst."
+  },
+  {
+   "typ": "vorteile",
+   "text": "Das macht uns aus: Teig nach Hausrezept, Lieferung im Viertel und Platz für Gruppen."
+  },
+  {
+   "typ": "kunden",
+   "text": "Komm vorbei und bring gute Laune mit!"
+  },
+  {
+   "typ": "ende",
+   "text": "Pizzeria Roma. Wir freuen uns auf dich!"
+  }
+ ]
+}

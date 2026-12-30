@@ -1,33 +1,21 @@
 name: Film-Versuch
-on: { push: { branches: [versuch] } }
+on: { push: { branches: [versuch2] } }
 permissions: { contents: write }
 jobs:
   bau:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/cache@v4
-        id: c
-        with: { path: sd, key: sdcpp-avx2-1 }
-      - if: steps.c.outputs.cache-hit != 'true'
-        run: |
+      - run: |
           git clone -q --depth 1 --recursive --shallow-submodules https://github.com/leejet/stable-diffusion.cpp q
-          cmake -S q -B b -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DBUILD_SHARED_LIBS=OFF >/dev/null
-          cmake --build b -j4 --target sd-cli 2>&1 | tail -3; mkdir -p sd && cp b/bin/sd-cli sd/
+          cmake -S q -B b -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_AVX512=ON -DGGML_AVX512_VBMI=ON -DGGML_AVX512_VNNI=ON -DGGML_AVX512_BF16=ON -DSD_WEBP=OFF -DSD_WEBM=OFF -DSD_BUILD_SERVER=OFF -DBUILD_SHARED_LIBS=OFF >/dev/null
+          time cmake --build b -j4 --target sd-cli 2>&1 | tail -3; mkdir -p sd && cp b/bin/sd-cli sd/
       - uses: actions/upload-artifact@v4
         with: { name: sd, path: sd }
   v:
     needs: bau
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { n: a, a: "544 960 25 turbo tae" }
-          - { n: b, a: "480 832 25 turbo tae" }
-          - { n: c, a: "544 960 25 fast tae" }
-          - { n: d, a: "480 832 25 turbo kachel" }
-          - { n: e, a: "544 960 1 bild x" }
+    strategy: { fail-fast: false, matrix: { nr: [0, 7, 9, 15] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -36,5 +24,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc; sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; pip install -q huggingface_hub opencv-python-headless spandrel torch torchvision --extra-index-url https://download.pytorch.org/whl/cpu; chmod +x sd/sd-cli menschen/*.sh; mkdir -p erg
-          ( while sleep 120; do menschen/ablegen.sh v${{ matrix.n }}; done ) &
-          menschen/versuch.sh v${{ matrix.n }} ${{ matrix.a }} 2>&1 | tee erg/v${{ matrix.n }}.log; cp erg/v${{ matrix.n }}-*.* /tmp/ 2>/dev/null; sleep 3; menschen/ablegen.sh v${{ matrix.n }}
+          python3 menschen/drehbuch.py menschen/auftraege/probe.json plan.json; N=$(printf %02d ${{ matrix.nr }})
+          lscpu | grep -o avx512_bf16 | head -1
+          ( while sleep 90; do menschen/ablegen.sh f-w$N erg/*; done ) &
+          menschen/clip.sh plan.json ${{ matrix.nr }} 2>&1 | tee erg/w.log; sleep 2; menschen/ablegen.sh f-w$N erg/*
