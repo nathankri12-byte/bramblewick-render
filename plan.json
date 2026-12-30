@@ -1,0 +1,190 @@
+{
+ "id": "morgenrot1",
+ "branche": "cafe",
+ "stil": "hell",
+ "frisch": false,
+ "name": "Café Morgenrot",
+ "ort": "Köln",
+ "kontakt": "cafe-morgenrot.example",
+ "farbe": "#A8623C",
+ "stimme": "frau",
+ "musik": "warm",
+ "format": "9:16",
+ "grade": "eq=contrast=1.02:saturation=1.05:gamma=1.04",
+ "teile": [
+  "Lust auf richtig guten Kaffee?",
+  "Komm ins Café Morgenrot, mitten in Köln!",
+  "Wir rösten selbst und nehmen uns Zeit für jede Tasse.",
+  "Dazu gibt es Kuchen, der nach Zuhause schmeckt.",
+  "Bei uns findest du: Frühstück den ganzen Tag, leckere Kleinigkeiten und einen Platz zum Durchatmen.",
+  "Bring deine Freunde mit!",
+  "Café Morgenrot. Bis gleich!"
+ ],
+ "breite": 480,
+ "hoehe": 832,
+ "bilder": 33,
+ "einstellungen": [
+  {
+   "nr": 0,
+   "teil": 0,
+   "seed": 4164664,
+   "bild": "a young blonde woman in a denim jacket stretching tiredly at a desk by a window, then longing for coffee. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "bd3e6c96badc",
+   "vorrat": true,
+   "bewegung": "she yawns and smiles, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 1,
+   "teil": 0,
+   "seed": 4164665,
+   "bild": "extreme close-up of espresso flowing into a white cup. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "87c4147eb793",
+   "vorrat": true,
+   "bewegung": "the espresso flows in a golden stream, still life, everything stays in its place, only what is already visible, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 2,
+   "teil": 1,
+   "seed": 4164666,
+   "bild": "exterior of a cosy café with plants, wooden tables and large windows on a quiet European street in the morning, blank sign. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "4cd2d3abc2d9",
+   "vorrat": true,
+   "bewegung": "people walk past in the morning light, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 3,
+   "teil": 1,
+   "seed": 4164667,
+   "bild": "interior of a cosy café with plants, wooden tables and large windows with sunlight through the windows. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "012ed24c1648",
+   "vorrat": true,
+   "bewegung": "sunlight moves, the view glides in, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 4,
+   "teil": 2,
+   "seed": 4164668,
+   "bild": "close-up of hands pouring milk into a cup, creating latte art. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "ef1511dddc5c",
+   "vorrat": true,
+   "bewegung": "the milk forms a heart, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 5,
+   "teil": 2,
+   "seed": 4164669,
+   "bild": "close-up of coffee beans falling into a grinder. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "7321afc4aa40",
+   "vorrat": true,
+   "bewegung": "the beans tumble, still life, everything stays in its place, only what is already visible, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 6,
+   "teil": 2,
+   "seed": 4164670,
+   "bild": "a barista, a woman, 30, brown hair in a bun, white shirt, brown leather apron working at a chrome espresso machine. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "871c85e1cbed",
+   "vorrat": true,
+   "bewegung": "she locks the portafilter in place, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 7,
+   "teil": 3,
+   "seed": 4164671,
+   "bild": "macro shot of the crema of a fresh espresso. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "dcd66e5f1f06",
+   "vorrat": true,
+   "bewegung": "the crema swirls, still life, everything stays in its place, only what is already visible, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 8,
+   "teil": 3,
+   "seed": 4164672,
+   "bild": "a cappuccino with latte art heart on a wooden table, morning light. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "0ab568f125d2",
+   "vorrat": true,
+   "bewegung": "light steam rises, slow push in, still life, everything stays in its place, only what is already visible, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 9,
+   "teil": 3,
+   "seed": 4164673,
+   "bild": "a slice of berry cake with a fork cutting into it, close-up. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "833b1555fd28",
+   "vorrat": true,
+   "bewegung": "the fork cuts through the cake, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 10,
+   "teil": 4,
+   "seed": 4164674,
+   "bild": "hands wrapping around a warm coffee cup, close-up. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "03e934e492a0",
+   "vorrat": true,
+   "bewegung": "the hands hold the cup, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 11,
+   "teil": 4,
+   "seed": 4164675,
+   "bild": "a barista, a woman, 30, brown hair in a bun, white shirt, brown leather apron and a man, 28, curly hair, white shirt, brown apron, barista laughing behind the counter of a cosy café with plants, wooden tables and large windows. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "fa33342721ce",
+   "vorrat": true,
+   "bewegung": "they laugh together, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 12,
+   "teil": 4,
+   "seed": 4164676,
+   "bild": "an older man with grey hair and glasses reading a newspaper with coffee in a cosy café with plants, wooden tables and large windows. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "dbad325e1cad",
+   "vorrat": true,
+   "bewegung": "he turns the page and smiles, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 13,
+   "teil": 4,
+   "seed": 4164677,
+   "bild": "a man, 28, curly hair, white shirt, brown apron, barista serving two cups of coffee at a table with a smile. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "1b26ed9fe063",
+   "vorrat": true,
+   "bewegung": "he puts the cups down, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 14,
+   "teil": 4,
+   "seed": 4164678,
+   "bild": "a golden croissant on a plate next to a coffee cup. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "14e10b19a81f",
+   "vorrat": false,
+   "bewegung": "the view slides slowly sideways, still life, everything stays in its place, only what is already visible, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 15,
+   "teil": 5,
+   "seed": 4164679,
+   "bild": "a laughing woman with dark curly hair in a green sweater and a young blonde woman in a denim jacket chatting over coffee at a window table in a cosy café with plants, wooden tables and large windows. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "d819f4593141",
+   "vorrat": true,
+   "bewegung": "they laugh and talk, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 16,
+   "teil": 6,
+   "seed": 4164680,
+   "bild": "a young blonde woman in a denim jacket looking out of the window with a cup in her hands, relaxed. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "1437a59bd08b",
+   "vorrat": true,
+   "bewegung": "she sips and smiles, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 17,
+   "teil": 6,
+   "seed": 4164681,
+   "bild": "a barista, a woman, 30, brown hair in a bun, white shirt, brown leather apron standing in the doorway of a cosy café with plants, wooden tables and large windows, friendly smile into the camera. bright modern lifestyle commercial photo, airy soft daylight, clean white and pastel tones, fresh and friendly, crisp detail, no text, no watermark",
+   "schluessel": "893b8aee2736",
+   "vorrat": true,
+   "bewegung": "she smiles warmly and nods, hands and objects keep their shape, the view drifts very slowly and smoothly, natural smooth motion, clean air, stable lighting, sharp"
+  }
+ ]
+}
