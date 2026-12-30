@@ -1,6 +1,7 @@
 """Schnitt: viele kurze Clips + Stimme + Musik + Schrift -> fertiger Film. python schnitt.py plan.json clips/ stimme.wav worte.json aus.mp4"""
 import json, sys, subprocess, os, re, difflib, numpy as np
 from scipy.io import wavfile
+from scipy.signal import butter, sosfilt, fftconvolve
 plan = json.load(open(sys.argv[1])); clips, stimme, worte, aus = sys.argv[2:6]; W = json.load(open(worte)); R = 48000; FPS = 24; HOCH = plan["format"] == "9:16"; B, H = (1080, 1920) if HOCH else (1920, 1080)
 HIER = os.path.dirname(os.path.abspath(__file__)); FONT = os.path.join(HIER, "../fonts")
 def lauf(*a): subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, a)], check=True)
