@@ -1,6 +1,6 @@
 name: KNUX-Film
 # Auftrag aus dem Nova AI Studio (GitHub-Issue "KNUX-Film ...") -> fertiger Film.
-# Der Film wird in bis zu 20 kurze Einstellungen zerlegt, jede rechnet auf einem eigenen Rechner.
+# Der Film wird in bis zu 18 kurze Einstellungen zerlegt, jede rechnet auf einem eigenen Rechner.
 on:
   issues:
     types: [opened]
@@ -60,7 +60,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 18 # GitHub erlaubt 20 gleichzeitig, so bleibt Platz für die Bramblewick-Abläufe
       matrix: { nr: "${{ fromJson(needs.plan.outputs.nummern) }}" }
     steps:
       - uses: actions/checkout@v4

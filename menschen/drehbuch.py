@@ -80,7 +80,7 @@ B = {
 }
 def baue(a):
     b = B[a["branche"]]; stil = STILE[a["stil"]]; k = [x.strip() for x in KUNDEN.split("|")]; werte = dict(wer=b["wer"], zwei=b["zwei"], ort=b["ort"], k1=k[0], k2=k[1], k3=k[2], k4=k[3])
-    teile = [t for t in a["szenen"] if t["text"].strip()]; anzahl = max(8, min(20, int(a.get("anzahl", 20)))); pool = {n: list(l) for n, l in b["szenen"].items()}
+    teile = [t for t in a["szenen"] if t["text"].strip()]; anzahl = max(8, min(18, int(a.get("anzahl", 18)))); pool = {n: list(l) for n, l in b["szenen"].items()}
     def gew(t): return len(t["text"]) + 6
     s = sum(map(gew, teile)); n = [max(1, round(gew(t) / s * anzahl)) for t in teile]
     while sum(n) > anzahl: n[n.index(max(n))] -= 1
