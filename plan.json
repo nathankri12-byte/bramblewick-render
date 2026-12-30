@@ -1,0 +1,190 @@
+{
+ "id": "bellavita1",
+ "branche": "pizzeria",
+ "stil": "kino",
+ "frisch": false,
+ "name": "Bella Vita",
+ "ort": "Köln",
+ "kontakt": "bella-vita.example",
+ "farbe": "#D8432F",
+ "stimme": "mann",
+ "musik": "schwung",
+ "format": "9:16",
+ "grade": "eq=contrast=1.05:saturation=1.06",
+ "teile": [
+  "Pizza, die wirklich glücklich macht?",
+  "Die gibt es bei Bella Vita in Köln!",
+  "Unser Teig ruht zwei Tage, bevor er in den Steinofen kommt.",
+  "Knuspriger Rand, frischer Mozzarella, echtes Basilikum.",
+  "Bei uns bekommst du: beste Zutaten, faire Preise und immer ein Lächeln dazu.",
+  "Schnapp dir deine Freunde und komm vorbei!",
+  "Bella Vita. Wir heizen schon mal ein!"
+ ],
+ "breite": 480,
+ "hoehe": 832,
+ "bilder": 33,
+ "einstellungen": [
+  {
+   "nr": 0,
+   "teil": 0,
+   "seed": 3296276,
+   "bild": "a laughing woman with dark curly hair in a green sweater looking excited at a menu in a cosy small Italian pizzeria with a brick oven. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "5aca9a553978",
+   "vorrat": true,
+   "bewegung": "she looks up and smiles, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 1,
+   "teil": 0,
+   "seed": 3296277,
+   "bild": "extreme close-up of melted cheese stretching from a slice of pizza margherita being lifted. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "c47486e1cbd8",
+   "vorrat": true,
+   "bewegung": "the slice is lifted slowly and the cheese stretches, still life, everything stays in its place, only what is already visible, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 2,
+   "teil": 1,
+   "seed": 3296278,
+   "bild": "view through the entrance door into a cosy small Italian pizzeria with a brick oven, wooden tables, guests. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "fb294792dfdc",
+   "vorrat": true,
+   "bewegung": "the view glides through the door, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 3,
+   "teil": 1,
+   "seed": 3296279,
+   "bild": "exterior of a cosy small Italian pizzeria with a brick oven on a European city street in the early evening, warm light in the windows, blank awning without any text. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "a0c90706925d",
+   "vorrat": true,
+   "bewegung": "people walk past, warm light glows in the windows, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 4,
+   "teil": 2,
+   "seed": 3296280,
+   "bild": "close-up of strong hands stretching pizza dough on a marble table. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "d17fb9402fa4",
+   "vorrat": true,
+   "bewegung": "the hands stretch the dough, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 5,
+   "teil": 2,
+   "seed": 3296281,
+   "bild": "close-up of a ladle spreading red tomato sauce in circles on pizza dough. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "b87db7ffd8b2",
+   "vorrat": true,
+   "bewegung": "the ladle spreads the sauce in circles, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 6,
+   "teil": 2,
+   "seed": 3296282,
+   "bild": "an Italian pizza maker, 45, short grey beard, navy t-shirt, beige linen apron pressing pizza dough with both hands on a marble table. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "91a02897922e",
+   "vorrat": true,
+   "bewegung": "his hands press and turn the dough, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 7,
+   "teil": 3,
+   "seed": 3296283,
+   "bild": "macro shot of bubbling mozzarella and basil on a pizza. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "2c570f3206e5",
+   "vorrat": true,
+   "bewegung": "the cheese bubbles, slow push in, still life, everything stays in its place, only what is already visible, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 8,
+   "teil": 3,
+   "seed": 3296284,
+   "bild": "a pizza cutter rolling through a crispy pizza crust, close-up. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "53a424065ada",
+   "vorrat": true,
+   "bewegung": "the cutter rolls through the crust, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 9,
+   "teil": 3,
+   "seed": 3296285,
+   "bild": "overhead shot of a fresh pizza margherita with basil on a wooden table. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "a872e4fba66c",
+   "vorrat": true,
+   "bewegung": "a hand places a basil leaf, light steam rises, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 10,
+   "teil": 4,
+   "seed": 3296286,
+   "bild": "an older man with grey hair and glasses biting into a slice of pizza with delight in a cosy small Italian pizzeria with a brick oven. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "bd87f05db1b6",
+   "vorrat": true,
+   "bewegung": "he takes a bite and nods happily, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 11,
+   "teil": 4,
+   "seed": 3296287,
+   "bild": "an Italian pizza maker, 45, short grey beard, navy t-shirt, beige linen apron and a woman, 55, short brown hair, dark apron, restaurant owner laughing together behind the counter of a cosy small Italian pizzeria with a brick oven. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "a574d186ea5b",
+   "vorrat": true,
+   "bewegung": "they laugh and look at each other, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 12,
+   "teil": 4,
+   "seed": 3296288,
+   "bild": "hands of friends reaching for slices of a pizza on a wooden table, from above. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "a0086d918520",
+   "vorrat": true,
+   "bewegung": "the hands take the slices, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 13,
+   "teil": 4,
+   "seed": 3296289,
+   "bild": "a woman, 55, short brown hair, dark apron, restaurant owner carrying a pizza through a cosy small Italian pizzeria with a brick oven, smiling. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "ca961e45f806",
+   "vorrat": true,
+   "bewegung": "she walks towards the table with the pizza, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 14,
+   "teil": 5,
+   "seed": 3296290,
+   "bild": "friends raising glasses of lemonade over a pizza in a cosy small Italian pizzeria with a brick oven. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "d662862dc649",
+   "vorrat": true,
+   "bewegung": "the glasses meet, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 15,
+   "teil": 5,
+   "seed": 3296291,
+   "bild": "a family with two adults and a grandmother eating pizza together in a cosy small Italian pizzeria with a brick oven. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "d15c3f59fb44",
+   "vorrat": true,
+   "bewegung": "they share the pizza and smile, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 16,
+   "teil": 6,
+   "seed": 3296292,
+   "bild": "a young blonde woman in a denim jacket biting into a slice of pizza, happy. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "de6bfa3b6496",
+   "vorrat": true,
+   "bewegung": "she takes a bite and smiles, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  },
+  {
+   "nr": 17,
+   "teil": 6,
+   "seed": 3296293,
+   "bild": "a woman, 55, short brown hair, dark apron, restaurant owner standing in the open doorway of a cosy small Italian pizzeria with a brick oven, friendly smile into the camera. cinematic commercial film still, warm golden light, shallow depth of field, anamorphic look, rich but natural colours, crisp detail, no text, no watermark",
+   "schluessel": "b795273fe35a",
+   "vorrat": true,
+   "bewegung": "she smiles warmly and nods, hands and objects keep their shape, the view drifts slowly, cinematic, natural smooth motion, clean air, stable lighting, sharp"
+  }
+ ]
+}
